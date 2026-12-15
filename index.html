@@ -89,6 +89,13 @@ const GROUPS = [
     ["02-G-centered-videos", "G · Like F, videos centred", "Same as F with the slides, camera and brand panel moved 36 px lower so the videos are the focus, and equal space above and below the sponsor row. Slides 1344×756 at x 24, y 60; camera 504×378 at x 1392, y 60."],
     ["02-H-low-sponsors", "H · Small mountains, sponsors low", "Like G with much smaller mountains and the sponsor row low, with equal space between it, the videos and the mountains, so the slides, camera and brand panel sit in the middle of the screen with about 92 px above and below. Slides 1344×756 at x 24, y 92; camera 504×378 at x 1392, y 92."],
   ]},
+  {id: "webinar", title: "Online webinar — Presenter + Slides with subtitles", sub: "A set for the online webinar, based on layout F, each with a place for subtitles. The subtitle box is empty in the overlay; put an OBS Text source or caption output inside it. Previews show sample subtitle text.", dir: "png/webinar", items: [
+    ["webinar-02-A-under-slides", "A · Under slides", "Like F, with the slides slightly smaller so a subtitle bar fits right under them. The camera and brand panel on the right grow to match the column. Slides 1312×738 at x 24, y 24; camera 536×402 at x 1360, y 24; subtitles 1312×84 at x 24, y 782."],
+    ["webinar-02-B-full-width", "B · Full width", "Same slides and camera as F, with one wide subtitle bar across the whole screen above the sponsors. Long lines fit on one row; the mountains are smaller to make room. Slides 1344×756 at x 24, y 24; camera 504×378 at x 1392, y 24; subtitles 1872×80 at x 24, y 800."],
+    ["webinar-02-C-over-slides", "C · Over slides", "Exactly F, with a translucent subtitle box floating over the bottom of the slides, like TV captions. Keeps the biggest slides; covers the bottom strip of each slide. Slides 1344×756 at x 24, y 24; camera 504×378 at x 1392, y 24; subtitles 1264×92 at x 64, y 664."],
+    ["webinar-02-D-transcript-panel", "D · Transcript panel", "Like F, but the brand panel under the camera turns into a transcript box that holds three to five lines of subtitles. Slides stay full size; the WSS logo sits small in the box's corner. Slides 1344×756 at x 24, y 24; camera 504×378 at x 1392, y 24; transcript box 504×354 at x 1392, y 426."],
+    ["webinar-02-E-centred-bar", "E · Centred bar", "F's sizes with the low sponsors and small mountains of H, and a full-width subtitle bar between the videos and the sponsors. Slides 1344×756 at x 24, y 40; camera 504×378 at x 1392, y 40; subtitles 1872×76 at x 24, y 816."],
+  ]},
 ];
 
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
