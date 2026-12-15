@@ -142,8 +142,8 @@ ITER.append(("E-max-slides-mountains", f"""
 # ---- F: like E, with a bigger presenter camera ----
 SL, CAM = (24, 24, 1344, 756, 16), (1392, 24, 504, 378, 16)
 ITER.append(("F-big-presenter-mountains", f"""
-<div class="abs" style="left:0;right:0;top:992px;bottom:0;background:var(--color-canvas)"></div>
-<div class="abs edge-bottom" style="left:0;top:0;width:1920px;height:1080px;--edge-size:82px">
+<div class="abs" style="left:0;right:0;top:970px;bottom:0;background:var(--color-canvas)"></div>
+<div class="abs edge-bottom" style="left:0;top:0;width:1920px;height:1080px;--edge-size:106px">
   <div class="mask" style="{b.mask([SL, CAM])}">
     <div class="hero deep"></div>
     <div class="glass" style="left:1392px;top:426px;width:504px;height:354px"></div>
