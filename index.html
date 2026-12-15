@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WSS-11 · OBS scene templates</title>
+<link rel="icon" href="assets/logo-copper.svg">
+<style>
+@font-face{font-family:Raleway;src:url(assets/raleway.woff2) format("woff2");font-weight:100 900}
+:root{--ink:#3B201A;--brown:#62281E;--cream:#F9EFD1;--paper:#FFFDFA;--copper:#A2614A;--tan:#D8B598;--text:#382B25}
+*{box-sizing:border-box}
+body{margin:0;font-family:Raleway,system-ui,sans-serif;background:var(--paper);color:var(--text);font-variant-numeric:lining-nums proportional-nums}
+header{background:linear-gradient(135deg,rgba(40,18,14,.9),rgba(98,40,30,.82)),url(assets/hero.webp) center 62%/cover;color:var(--cream);padding:56px 24px 64px}
+.wrap{max-width:1200px;margin:0 auto}
+header img{width:72px}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.02em;margin:18px 0 8px;line-height:1.05}
+header p{color:var(--tan);font-size:18px;margin:0;max-width:760px;line-height:1.5}
+header a{color:var(--cream)}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+nav a{padding:8px 16px;border-radius:999px;background:rgba(249,239,209,.12);border:1px solid rgba(249,239,209,.25);color:var(--cream);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{background:rgba(249,239,209,.22)}
+section{padding:40px 24px 8px}
+h2{font-size:28px;font-weight:800;color:var(--ink);margin:0 0 6px}
+.sub{color:#756052;margin:0 0 22px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
+.card{background:#fff;border:1px solid #eadfcd;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(59,32,26,.06)}
+.card a.img{display:block;aspect-ratio:16/9;background:#2b2321}
+.card a.img img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{margin:0;font-size:19px;font-weight:800;color:var(--ink)}
+.body code{font-size:12.5px;color:var(--copper);word-break:break-all}
+.body p{margin:0;font-size:15px;line-height:1.5;color:#5b4a40;flex:1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--brown)}
+.btn.issue{background:var(--brown);color:var(--cream)}
+.btn.issue:hover{background:var(--ink)}
+.btn.ghost{color:var(--brown);background:transparent}
+.btn.ghost:hover{background:#f6ecda}
+footer{padding:40px 24px 56px;color:#756052;font-size:14px}
+footer a{color:var(--brown)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="assets/logo-cream.svg" alt="WSS logo">
+  <h1>11th Winter Seminar Series<br>OBS scene templates</h1>
+  <p>Live-stream scenes for WSS-11 · December 17–18, 2026 · Sharif University of Technology. Previews show grey placeholder boxes where cameras, slides and video go; "Download overlay" gets the real PNG for OBS. See something to change? Use <b>Open an issue</b> on that image.</p>
+  <nav id="nav"></nav>
+</div></header>
+<main id="main"></main>
+<footer><div class="wrap">
+  Source, build script and OBS setup guide: <a href="https://github.com/shayan15sa/wss-11-obs-templates">github.com/shayan15sa/wss-11-obs-templates</a> · <a href="https://github.com/shayan15sa/wss-11-obs-templates#readme">README</a>
+</div></footer>
+<script>
+const REPO = "https://github.com/shayan15sa/wss-11-obs-templates";
+const PAGE = location.href.split("#")[0];
+
+const GROUPS = [
+  {id: "scenes", title: "Main scenes", sub: "The ten scenes, 1920×1080. Overlays have transparent cut-outs: put the camera or slides underneath in OBS.", dir: "png", items: [
+    ["01-starting-soon", "1 · Starting Soon", "Full-screen branded background with the title, theme and a “Starting Soon” pill. Can also run as a Browser Source with a live countdown."],
+    ["02-presenter-slides", "2 · Presenter + Slides", "Main scene. Slides on the left (1344×756), presenter camera top-right with a name lower third, brand panel below, talk title and sponsors under the slides."],
+    ["03-slides-full", "3 · Slides Full", "Slides fill the screen above the sponsor bar, with the presenter as a small picture-in-picture bottom-right."],
+    ["04-presenter-full", "4 · Presenter Full", "Presenter camera full screen with the name lower third, a small logo top-left and the sponsor bar."],
+    ["05-stage-full", "5 · Stage Full", "Stage camera full screen with a small logo and the sponsor bar."],
+    ["06-audience-room", "6 · Audience / Room", "Wide audience camera full screen with a small logo and the sponsor bar."],
+    ["07-stage-presenter-split", "7 · Stage + Presenter (split)", "Two equal halves — stage left, presenter right — with a thin divider and the logo badge at the bottom centre."],
+    ["08-qa-presenter-room", "8 · Q&A (Presenter + Room)", "Audience camera full screen, presenter inset bottom-right with name, and a “Q&A” label at the top."],
+    ["09-video-playback", "9 · Video Playback", "Black background with the video area above the sponsor bar. No other overlays."],
+    ["10a-be-right-back", "10a · Be Right Back", "Matches Starting Soon, with “Be Right Back” and a “Stay tuned” pill."],
+    ["10b-thank-you", "10b · Thank You", "Matches Starting Soon, with “Thank You”, the website, email and social handle."],
+  ]},
+  {id: "empty", title: "Empty name fields", sub: "Same layouts with the cream name bars left empty, so names can be typed live with OBS Text sources.", dir: "png/empty-fields", items: [
+    ["02-presenter-slides", "2 · Presenter + Slides — empty fields", "Empty presenter name bar and an empty talk-title line under “Now presenting”."],
+    ["04-presenter-full", "4 · Presenter Full — empty fields", "Empty name lower third at the bottom-left."],
+    ["08-qa-presenter-room", "8 · Q&A — empty fields", "Empty name bar on the presenter inset."],
+  ]},
+  {id: "none", title: "No name fields", sub: "Same layouts with no name or talk title at all.", dir: "png/no-fields", items: [
+    ["02-presenter-slides", "2 · Presenter + Slides — no fields", "No name bar or talk title; the sponsors are centred in the bottom panel."],
+    ["04-presenter-full", "4 · Presenter Full — no fields", "Presenter camera with only the logo and sponsor bar."],
+    ["08-qa-presenter-room", "8 · Q&A — no fields", "Q&A layout without the presenter name."],
+  ]},
+  {id: "iterations", title: "Presenter + Slides — alternative layouts", sub: "Four other takes on the no-fields Presenter + Slides scene.", dir: "png/no-fields/02-iterations", items: [
+    ["02-A-tall-presenter", "A · Tall presenter", "Presenter camera is a tall column (456×756) next to the slides; a full-width footer holds the title and sponsors."],
+    ["02-B-max-slides", "B · Maximum slides", "Bigger slides (1472×828), smaller camera, brand panel on the right and a full-width sponsor bar."],
+    ["02-C-mountain-footer", "C · Mountain footer", "Sponsor grid under the camera, title under the slides, and the website’s mountain edge with a cream info band."],
+    ["02-D-cream-editorial", "D · Cream editorial", "Light cream background with brown frames, and a dark mountain band holding the sponsors."],
+  ]},
+];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nav = document.getElementById("nav"), main = document.getElementById("main");
+
+for (const g of GROUPS) {
+  nav.insertAdjacentHTML("beforeend", `<a href="#${g.id}">${esc(g.title)}</a>`);
+  const cards = g.items.map(([file, title, desc]) => {
+    const overlay = `${g.dir}/${file}.png`, preview = `${g.dir}/preview/${file}.png`;
+    const anchor = `${g.id}-${file}`;
+    const body = `**Image:** ${title}\n**File:** \`${overlay}\`\n**Preview:** ${PAGE}${preview}\n**Gallery:** ${PAGE}#${anchor}\n\n![${title}](${PAGE}${preview})\n\n### What should change?\n\n`;
+    const issue = `${REPO}/issues/new?title=${encodeURIComponent(`[${title}] `)}&body=${encodeURIComponent(body)}`;
+    return `<article class="card" id="${anchor}">
+      <a class="img" href="${preview}" target="_blank"><img src="${preview}" alt="${esc(title)} preview" loading="lazy"></a>
+      <div class="body">
+        <h3>${esc(title)}</h3><code>${overlay}</code><p>${esc(desc)}</p>
+        <div class="actions">
+          <a class="btn issue" href="${issue}" target="_blank" rel="noopener">Open an issue</a>
+          <a class="btn ghost" href="${overlay}" download>Download overlay</a>
+        </div>
+      </div></article>`;
+  }).join("");
+  main.insertAdjacentHTML("beforeend", `<section id="${g.id}"><div class="wrap"><h2>${esc(g.title)}</h2><p class="sub">${esc(g.sub)}</p><div class="grid">${cards}</div></div></section>`);
+}
+</script>
+</body>
+</html>
