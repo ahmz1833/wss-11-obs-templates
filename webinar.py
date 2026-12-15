@@ -114,15 +114,15 @@ ITER.append(("E-centred-bar",
              "and the sponsors."))
 
 
-# ---- F: like B, no mountains, sponsors at the bottom, two-line subtitles ----
-SL, CAM, SUB = (24, 24, 1344, 756, 16), (1392, 24, 504, 378, 16), (24, 802, 1872, 112)
-ITER.append(("F-two-lines",
-             base([SL, CAM], [(1392, 426, 504, 354)], None, None, 966, 76, 1.22)
-             + sub_box(*SUB) + brand(1422, 452, 450),
-             (ph(SL, CAM), sub_text(*SUB, size=32, lines=2, text=SAMPLE2)),
+# ---- F: like B, no mountains, sponsors at the bottom, three-line subtitles ----
+SAMPLE3 = SAMPLE2 + " That loop of planning, acting and checking is what we mean by a super-agentic system today, and in the rest of this talk we will look at how to build one step by step."
+SL, CAM, SUB = (24, 24, 1344, 756, 16), (1392, 24, 504, 378, 16), (24, 798, 1872, 136)
+ITER.append(("F-three-lines",
+             base([SL, CAM], [(1392, 426, 504, 354)], None, None, 958, 76, 1.22)
+             + sub_box(*SUB, tag=False) + brand(1422, 452, 450),
+             (ph(SL, CAM), sub_text(*SUB, size=30, lines=3, text=SAMPLE3)),
              "Based on B with the white mountains removed, the sponsors moved down to the bottom of the screen, "
-             "and a taller full-width subtitle bar that holds two lines."))
-
+             "and a taller full-width subtitle bar that holds three lines."))
 
 def main():
     sd = b.ROOT / "scenes"
