@@ -123,8 +123,8 @@ ITER.append(("D-cream-editorial", f"""
 # ---- E: B + C — max slides, brand under the camera, sponsors above the mountain edge ----
 SL, CAM = (24, 24, 1472, 828, 16), (1520, 24, 376, 282, 16)
 ITER.append(("E-max-slides-mountains", f"""
-<div class="abs" style="left:0;right:0;top:966px;bottom:0;background:var(--color-canvas)"></div>
-<div class="abs edge-bottom" style="left:0;top:0;width:1920px;height:1030px;--edge-size:62px">
+<div class="abs" style="left:0;right:0;top:1010px;bottom:0;background:var(--color-canvas)"></div>
+<div class="abs edge-bottom" style="left:0;top:0;width:1920px;height:1080px;--edge-size:62px">
   <div class="mask" style="{b.mask([SL, CAM])}">
     <div class="hero deep"></div>
     <div class="glass" style="left:1520px;top:330px;width:376px;height:522px"></div>
@@ -133,9 +133,10 @@ ITER.append(("E-max-slides-mountains", f"""
 {b.frame(*SL)}{b.frame(*CAM)}
 {b.logo(1552, 366, 112)}
 {brand_stack(1546, 490, 330, big=82, mid=29, small=18)}
-<div class="abs" style="left:0;top:888px;width:1920px;height:64px;display:flex;align-items:center;justify-content:center">{b.sponsor_row(1.0)}</div>
-<div class="abs" style="left:0;right:0;bottom:0;height:50px;display:flex;align-items:center;justify-content:center;gap:40px;color:var(--brown);font-size:21px;font-weight:700;letter-spacing:.05em">
-  <span>{C['site']}</span><span style="color:var(--copper)">◆</span><span>{C['date']}</span><span style="color:var(--copper)">◆</span><span>{C['venue']}</span>
+<div class="abs" style="left:0;top:902px;width:1920px;height:64px;display:flex;align-items:center;justify-content:center">{b.sponsor_row(1.0)}</div>
+<div class="abs" style="left:1546px;top:728px;width:330px;border-top:1.5px solid rgba(249,239,209,.18);padding-top:16px;font-size:16px;font-weight:600;line-height:1.6;color:var(--cream)">
+  <div>{C['site']}</div>
+  <div style="color:var(--tan);font-weight:500">{C['venue']}</div>
 </div>""", b.ph(*SL[:4], "Slides", 16) + b.ph(*CAM[:4], "Presenter cam", 16)))
 
 
