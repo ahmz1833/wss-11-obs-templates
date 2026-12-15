@@ -164,6 +164,30 @@ ITER.append(("F-big-presenter-mountains", f"""
 <div class="abs" style="left:0;top:852px;width:1920px;height:76px;display:flex;align-items:center;justify-content:center">{b.sponsor_row(1.22)}</div>
 """, b.ph(*SL[:4], "Slides", 16) + b.ph(*CAM[:4], "Presenter cam", 16)))
 
+# ---- H: like G, smaller mountains, sponsors low, videos centred ----
+SL, CAM = (24, 92, 1344, 756, 16), (1392, 92, 504, 378, 16)
+ITER.append(("H-low-sponsors", f"""
+<div class="abs" style="left:0;right:0;top:1022px;bottom:0;background:var(--color-canvas)"></div>
+<div class="abs edge-bottom" style="left:0;top:0;width:1920px;height:1080px;--edge-size:54px">
+  <div class="mask" style="{b.mask([SL, CAM])}">
+    <div class="hero deep"></div>
+    <div class="glass" style="left:1392px;top:494px;width:504px;height:354px"></div>
+  </div>
+</div>
+{b.frame(*SL)}{b.frame(*CAM)}
+{b.logo(1422, 520, 92)}
+<div class="abs" style="left:1422px;top:598px;width:450px">
+  <div style="font-size:64px;font-weight:800;line-height:.88;letter-spacing:-.03em">{C['title1']}</div>
+  <div style="font-size:34px;font-weight:800;line-height:1.05;letter-spacing:-.015em;margin-top:6px;white-space:nowrap">{C['title2']}</div>
+  <div style="font-size:18px;font-weight:500;color:var(--tan);margin-top:10px;white-space:nowrap">{C['theme']}</div>
+  <div class="eyebrow" style="font-size:14px;margin-top:12px">{C['date']}</div>
+</div>
+<div class="abs" style="left:1422px;top:772px;width:444px;border-top:1.5px solid rgba(249,239,209,.18);padding-top:10px;font-size:15px;font-weight:600;line-height:1.55;color:var(--cream)">
+  <div>{C['site']}</div>
+  <div style="color:var(--tan);font-weight:500">{C['venue']}</div>
+</div>
+<div class="abs" style="left:0;top:944px;width:1920px;height:66px;display:flex;align-items:center;justify-content:center">{b.sponsor_row(1.22)}</div>
+""", b.ph(*SL[:4], "Slides", 16) + b.ph(*CAM[:4], "Presenter cam", 16)))
 
 # ---- G: like F, video boxes lower, equal space above and below the sponsors ----
 SL, CAM = (24, 60, 1344, 756, 16), (1392, 60, 504, 378, 16)
