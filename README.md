@@ -8,6 +8,20 @@ Canvas: **1920×1080**. The brand assets come from wss-sharif.com: the Raleway f
 - `scenes/*.html`: the source pages. Scenes 01 and 10a can also be added as a **Browser Source** to get a live countdown (see below).
 - `build.py`: change the names, start time and talk title in `CFG` at the top, then run `python3 build.py`. To re-render only some scenes, pass their numbers, for example `python3 build.py 02 04`.
 
+## Import into OBS (all scenes at once)
+`make_obs.py` builds an OBS scene collection with all 11 scenes already laid out. Presenter + Slides uses layout F, and Presenter Full and Q&A use the no-fields overlays.
+
+1. Run `python3 make_obs.py`. It writes `obs/WSS-11.json`, with image paths pointing at this folder. If you move the folder, run it again. To point it at another folder, use `python3 make_obs.py --root /path/to/templates`.
+2. In OBS, go to **Scene Collection → Import**, choose `obs/WSS-11.json`, then switch to the **WSS-11** collection.
+3. Set up the shared inputs once. Each is a single source used in every scene that needs it:
+   - **Slides (screen capture)**: double-click it and pick the screen or window with the slides (PipeWire).
+   - **Presenter camera**, **Stage camera**, **Room camera**: pick each device (V4L2).
+   - **Background music**: choose an audio file. It plays in Starting Soon, Be Right Back and Thank You at about −20 dB, looping.
+   - **Video**: choose the video file. It's already set to restart when the scene opens and to **Monitor and Output**.
+4. Set the canvas to 1920×1080 in Settings → Video.
+
+Every camera is set to fill its box and crop the overflow, and slides and video fit inside their box, so nothing needs resizing. The generated JSON contains absolute paths on your machine, so it's ignored by git: every clone builds its own.
+
 ## Sponsors
 Every scene shows the hosts (Sharif University and SSC) and the sponsors (Nobitex, Sotoon, Tapsi, Jabama, Mofid, APK, Quera).
 - Starting Soon, Be Right Back and Thank You have the sponsors in a row above the mountain edge.
