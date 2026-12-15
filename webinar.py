@@ -44,7 +44,6 @@ def brand(x, y, w, logo=92, t1=64, t2=34, theme=18, info=True):
 </div>''' + (f'''
 <div class="abs" style="left:{x}px;top:{y + round(logo * .85) + 176}px;width:{w - 6}px;border-top:1.5px solid rgba(249,239,209,.18);padding-top:10px;font-size:15px;font-weight:600;line-height:1.55;color:var(--cream)">
   <div>{C['site']}</div>
-  <div style="color:var(--tan);font-weight:500;display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:50%;background:#E0533D;box-shadow:0 0 0 4px rgba(224,83,61,.25)"></span>{ONLINE}</div>
 </div>''' if info else "")
 
 
