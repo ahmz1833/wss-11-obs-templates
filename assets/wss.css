@@ -1,0 +1,44 @@
+@font-face{font-family:Raleway;src:url(raleway.woff2) format("woff2");font-weight:100 900;font-style:normal}
+:root{--ink:#3B201A;--brown:#62281E;--cream:#F9EFD1;--paper:#FFFDFA;--copper:#A2614A;--tan:#D8B598}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:Raleway,"Helvetica Neue",Arial,sans-serif;color:var(--cream)}
+body.opaque{background:#000}
+.stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+.abs{position:absolute}
+.hero{position:absolute;inset:0;background:url(hero.webp) center 62%/cover no-repeat}
+.hero.dim::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(59,32,26,.58) 0%,rgba(59,32,26,.74) 55%,rgba(40,18,14,.9) 100%)}
+.hero.deep::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(40,18,14,.93),rgba(98,40,30,.86))}
+.mask{position:absolute;inset:0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:1920px 1080px;mask-size:1920px 1080px}
+.logo{position:absolute;display:block;filter:drop-shadow(0 3px 10px rgba(30,12,8,.55))}
+.glass{position:absolute;background:rgba(249,239,209,.07);border:1.5px solid rgba(249,239,209,.16);border-radius:22px}
+.frame{position:absolute;border:3px solid var(--copper);box-shadow:0 0 0 1px rgba(249,239,209,.35),0 10px 34px rgba(20,8,5,.55)}
+.ring{position:absolute;border:5px solid var(--cream);box-shadow:0 0 0 3px var(--copper),0 14px 40px rgba(20,8,5,.6)}
+.eyebrow{font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--tan);font-size:18px}
+.chip{position:absolute;padding:10px 22px;border-radius:999px;background:rgba(249,239,209,.12);border:1.5px solid rgba(249,239,209,.22);font-size:20px;font-weight:600;color:var(--cream);white-space:nowrap}
+.pill{display:inline-block;background:var(--cream);color:var(--brown);border-radius:999px;font-weight:700;padding:16px 56px;box-shadow:0 10px 40px rgba(20,8,5,.45)}
+.lt{position:absolute;background:var(--cream);border-radius:14px;overflow:hidden;box-shadow:0 12px 34px rgba(20,8,5,.55);display:flex;align-items:center}
+.lt::before{content:"";align-self:stretch;width:10px;background:linear-gradient(180deg,var(--copper),var(--brown))}
+.lt .t{padding:0 26px}
+.lt .n{font-weight:800;color:var(--ink);line-height:1.05}
+.lt .r{font-weight:600;color:var(--copper);margin-top:5px;line-height:1.1}
+.shade-b{position:absolute;left:0;right:0;bottom:0;height:340px;background:linear-gradient(0deg,rgba(40,18,14,.72),rgba(40,18,14,0))}
+.shade-t{position:absolute;left:0;right:0;top:0;height:220px;background:linear-gradient(180deg,rgba(40,18,14,.55),rgba(40,18,14,0))}
+.mtn{position:absolute;left:0;right:0;background-repeat:repeat-x;background-position:center bottom}
+/* preview placeholders (only in *.preview.html) */
+.ph{position:absolute;background:linear-gradient(135deg,#2b2321,#52423b);color:rgba(249,239,209,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:26px;text-align:center}
+.ph small{display:block;font-size:16px;letter-spacing:.1em;margin-top:8px;font-weight:500;opacity:.8}
+.cd{display:flex;gap:22px;justify-content:center}
+.cd div{width:150px;padding:18px 0 14px;border-radius:20px;background:rgba(249,239,209,.12);border:1.5px solid rgba(249,239,209,.25);text-align:center;font-size:76px;font-weight:800;line-height:1}
+.cd span{display:block;font-size:17px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--tan);margin-top:8px}
+.chip.in{position:static;display:inline-block}
+/* ---- mountain edge: copied from wss-sharif.com (.edge-bottom) ---- */
+:root{--color-canvas:#FFFDFA;
+--edge-shape-bottom:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1121.5 466.9' preserveAspectRatio='none'%3E%3Cpath d='M0 0L275.7 325.2L360.4 225.2L563.9 466.9L758.6 231.8L839.5 325.2L1121.5 0Z' fill='%23000'/%3E%3C/svg%3E");
+--edge-weave-bottom:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1121.5 466.9' preserveAspectRatio='none'%3E%3Cpath d='M-557.6 466.9L-281.9 141.7L-117.6 335.6L0 466.9L116.5 332.6L281.9 141.7L563.9 466.9M-386.7 466.9L6.3 0L393 466.9M-117.6 335.6L0 198L116.5 332.6M563.9 466.9L839.6 141.7L1003.9 335.6L1121.5 466.9L1238 332.6L1403.4 141.7L1685.4 466.9M734.8 466.9L1127.8 0L1514.5 466.9M1003.9 335.6L1121.5 198L1238 332.6' fill='none' stroke='%23000' stroke-width='14.45' stroke-opacity='0.45'/%3E%3C/svg%3E")}
+.edge-bottom{--edge-w:calc(var(--edge-size) * 2.4018);
+-webkit-mask:linear-gradient(#000 0 0) top / 100% calc(100% - var(--edge-size) + 1px) no-repeat, var(--edge-shape-bottom) bottom center / var(--edge-w) var(--edge-size) repeat-x, var(--edge-weave-bottom) bottom center / var(--edge-w) var(--edge-size) repeat-x;
+mask:linear-gradient(#000 0 0) top / 100% calc(100% - var(--edge-size) + 1px) no-repeat, var(--edge-shape-bottom) bottom center / var(--edge-w) var(--edge-size) repeat-x, var(--edge-weave-bottom) bottom center / var(--edge-w) var(--edge-size) repeat-x}
+.canvas{position:absolute;inset:0;background:var(--color-canvas)}
+/* numbers: proportional lining (uppercase) figures; countdown keeps fixed-width digits so it doesn't jitter */
+html,body{font-variant-numeric:lining-nums proportional-nums;font-feature-settings:"lnum" 1,"pnum" 1}
+.cd div{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
