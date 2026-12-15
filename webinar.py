@@ -23,11 +23,15 @@ def sub_box(x, y, w, h, r=14, tag=True):
             f'box-shadow:0 8px 28px rgba(0,0,0,.35)">{t}</div>')
 
 
-def sub_text(x, y, w, h, size=30, lines=1, align="center"):
+SAMPLE2 = ("So the key idea is that agents can plan several steps ahead and use tools on their own, "
+           "and then check their results before they move on to the next step.")
+
+
+def sub_text(x, y, w, h, size=30, lines=1, align="center", text=None):
     """Sample subtitle text for previews only."""
     return (f'<div class="abs" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;display:flex;align-items:center;'
             f'justify-content:{align};padding:0 36px;box-sizing:border-box;text-align:{align};font-size:{size}px;'
-            f'font-weight:600;line-height:1.3;color:#fff;-webkit-line-clamp:{lines}">{SAMPLE}</div>')
+            f'font-weight:600;line-height:1.3;color:#fff;-webkit-line-clamp:{lines}">{text or SAMPLE}</div>')
 
 
 def brand(x, y, w, logo=92, t1=64, t2=34, theme=18, info=True):
@@ -45,9 +49,10 @@ def brand(x, y, w, logo=92, t1=64, t2=34, theme=18, info=True):
 
 
 def base(holes, glass, canvas_top, edge, sponsor_top, sponsor_h=76, k=1.22):
+    mtn = edge is not None
     return f"""
-<div class="abs" style="left:0;right:0;top:{canvas_top}px;bottom:0;background:var(--color-canvas)"></div>
-<div class="abs edge-bottom" style="left:0;top:0;width:1920px;height:1080px;--edge-size:{edge}px">
+{f'<div class="abs" style="left:0;right:0;top:{canvas_top}px;bottom:0;background:var(--color-canvas)"></div>' if mtn else ''}
+<div class="abs{' edge-bottom' if mtn else ''}" style="left:0;top:0;width:1920px;height:1080px;--edge-size:{edge or 0}px">
   <div class="mask" style="{b.mask(holes)}">
     <div class="hero deep"></div>
     {''.join(f'<div class="glass" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"></div>' for x, y, w, h in glass)}
@@ -107,6 +112,16 @@ ITER.append(("E-centred-bar",
              (ph(SL, CAM), sub_text(*SUB, size=31)),
              "F's sizes with the low sponsors and small mountains of H, and a full-width subtitle bar between the videos "
              "and the sponsors."))
+
+
+# ---- F: like B, no mountains, sponsors at the bottom, two-line subtitles ----
+SL, CAM, SUB = (24, 24, 1344, 756, 16), (1392, 24, 504, 378, 16), (24, 802, 1872, 112)
+ITER.append(("F-two-lines",
+             base([SL, CAM], [(1392, 426, 504, 354)], None, None, 966, 76, 1.22)
+             + sub_box(*SUB) + brand(1422, 452, 450),
+             (ph(SL, CAM), sub_text(*SUB, size=32, lines=2, text=SAMPLE2)),
+             "Based on B with the white mountains removed, the sponsors moved down to the bottom of the screen, "
+             "and a taller full-width subtitle bar that holds two lines."))
 
 
 def main():
