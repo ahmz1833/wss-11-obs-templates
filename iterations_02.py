@@ -165,6 +165,32 @@ ITER.append(("F-big-presenter-mountains", f"""
 """, b.ph(*SL[:4], "Slides", 16) + b.ph(*CAM[:4], "Presenter cam", 16)))
 
 
+# ---- G: like F, video boxes lower, equal space above and below the sponsors ----
+SL, CAM = (24, 60, 1344, 756, 16), (1392, 60, 504, 378, 16)
+ITER.append(("G-centered-videos", f"""
+<div class="abs" style="left:0;right:0;top:980px;bottom:0;background:var(--color-canvas)"></div>
+<div class="abs edge-bottom" style="left:0;top:0;width:1920px;height:1080px;--edge-size:96px">
+  <div class="mask" style="{b.mask([SL, CAM])}">
+    <div class="hero deep"></div>
+    <div class="glass" style="left:1392px;top:462px;width:504px;height:354px"></div>
+  </div>
+</div>
+{b.frame(*SL)}{b.frame(*CAM)}
+{b.logo(1422, 488, 92)}
+<div class="abs" style="left:1422px;top:566px;width:450px">
+  <div style="font-size:64px;font-weight:800;line-height:.88;letter-spacing:-.03em">{C['title1']}</div>
+  <div style="font-size:34px;font-weight:800;line-height:1.05;letter-spacing:-.015em;margin-top:6px;white-space:nowrap">{C['title2']}</div>
+  <div style="font-size:18px;font-weight:500;color:var(--tan);margin-top:10px;white-space:nowrap">{C['theme']}</div>
+  <div class="eyebrow" style="font-size:14px;margin-top:12px">{C['date']}</div>
+</div>
+<div class="abs" style="left:1422px;top:740px;width:444px;border-top:1.5px solid rgba(249,239,209,.18);padding-top:10px;font-size:15px;font-weight:600;line-height:1.55;color:var(--cream)">
+  <div>{C['site']}</div>
+  <div style="color:var(--tan);font-weight:500">{C['venue']}</div>
+</div>
+<div class="abs" style="left:0;top:862px;width:1920px;height:76px;display:flex;align-items:center;justify-content:center">{b.sponsor_row(1.22)}</div>
+""", b.ph(*SL[:4], "Slides", 16) + b.ph(*CAM[:4], "Presenter cam", 16)))
+
+
 def main():
     sd = b.ROOT / "scenes"
     pd = b.ROOT / "png" / "no-fields" / "02-iterations"
