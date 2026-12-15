@@ -120,13 +120,34 @@ ITER.append(("D-cream-editorial", f"""
 <div class="abs" style="left:0;top:900px;width:1920px;height:180px;display:flex;align-items:center;justify-content:center">{b.sponsor_row(1.08)}</div>
 """, b.ph(*SL[:4], "Slides", 18) + b.ph(*CAM[:4], "Presenter cam", 18)))
 
+# ---- E: B + C — max slides, brand under the camera, sponsors above the mountain edge ----
+SL, CAM = (24, 24, 1472, 828, 16), (1520, 24, 376, 282, 16)
+ITER.append(("E-max-slides-mountains", f"""
+<div class="abs" style="left:0;right:0;top:940px;bottom:0;background:var(--color-canvas)"></div>
+<div class="abs edge-bottom" style="left:0;top:0;width:1920px;height:1004px;--edge-size:62px">
+  <div class="mask" style="{b.mask([SL, CAM])}">
+    <div class="hero deep"></div>
+    <div class="glass" style="left:1520px;top:330px;width:376px;height:522px"></div>
+  </div>
+</div>
+{b.frame(*SL)}{b.frame(*CAM)}
+{b.logo(1552, 366, 112)}
+{brand_stack(1546, 490, 330, big=82, mid=29, small=18)}
+<div class="abs" style="left:0;top:862px;width:1920px;height:64px;display:flex;align-items:center;justify-content:center">{b.sponsor_row(1.0)}</div>
+<div class="abs" style="left:0;right:0;bottom:0;height:76px;display:flex;align-items:center;justify-content:center;gap:40px;color:var(--brown);font-size:21px;font-weight:700;letter-spacing:.05em">
+  <span>{C['site']}</span><span style="color:var(--copper)">◆</span><span>{C['date']}</span><span style="color:var(--copper)">◆</span><span>{C['venue']}</span>
+</div>""", b.ph(*SL[:4], "Slides", 16) + b.ph(*CAM[:4], "Presenter cam", 16)))
+
 
 def main():
     sd = b.ROOT / "scenes"
     pd = b.ROOT / "png" / "no-fields" / "02-iterations"
     (pd / "preview").mkdir(parents=True, exist_ok=True)
+    only = b.sys.argv[1:]
     for it in ITER:
         name, body, ph = it[0], it[1], it[2]
+        if only and not any(name.startswith(o) for o in only):
+            continue
         opaque = len(it) > 3
         base = f"02-presenter-slides.iter-{name}"
         (sd / f"{base}.html").write_text(b.page(body, opaque))
