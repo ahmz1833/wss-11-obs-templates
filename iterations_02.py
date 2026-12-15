@@ -186,7 +186,7 @@ ITER.append(("H-low-sponsors", f"""
   <div>{C['site']}</div>
   <div style="color:var(--tan);font-weight:500">{C['venue']}</div>
 </div>
-<div class="abs" style="left:0;top:944px;width:1920px;height:66px;display:flex;align-items:center;justify-content:center">{b.sponsor_row(1.22)}</div>
+<div class="abs" style="left:0;top:904px;width:1920px;height:66px;display:flex;align-items:center;justify-content:center">{b.sponsor_row(1.22)}</div>
 """, b.ph(*SL[:4], "Slides", 16) + b.ph(*CAM[:4], "Presenter cam", 16)))
 
 # ---- G: like F, video boxes lower, equal space above and below the sponsors ----
