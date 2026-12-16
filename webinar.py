@@ -187,6 +187,15 @@ ITER.append(("I-host-speaker-tall",
              "subtitles 1872×136 at x 24, y 798."))
 
 
+# ---- J: like I, without the Host / Speaker labels ----
+ITER.append(("J-two-cams-no-labels",
+             base([HOST, SPK], [], None, None, 958, 76, 1.22) + sub_box(*SUB, tag=False),
+             (b.ph(*HOST[:4], "Camera 1", 16) + b.ph(*SPK[:4], "Camera 2", 16),
+              sub_text(*SUB, size=30, lines=3, text=SAMPLE3)),
+             "Same as I without the Host and Speaker labels. Two cameras, each 924×750, at x 24, y 24 and x 972, y 24; "
+             "subtitles 1872×136 at x 24, y 798."))
+
+
 def main():
     sd = b.ROOT / "scenes"
     pd = b.ROOT / "png" / "webinar"
