@@ -11,8 +11,7 @@
     "role": "Professor of Imaging Neuroscience",
     "photos": [
       "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/43d066fb-38ab-406c-ad22-8616340d542c.jpg"
-    ],
-    "og": "https://s3.ir-thr-at1.arvanstorage.ir/wss/posters/ae309a6b-8401-4ce0-ab6e-460aef858dcb.webp"
+    ]
   },
   {
     "id": 306,
@@ -26,8 +25,7 @@
     "role": "Professor of Software Engineering",
     "photos": [
       "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/cf485a82-42fc-4a5f-b44c-3f1aa04fcb43.webp"
-    ],
-    "og": "https://s3.ir-thr-at1.arvanstorage.ir/wss/posters/362c28a1-3cdd-42b0-86f8-22e9154f7c91.webp"
+    ]
   },
   {
     "id": 307,
@@ -41,8 +39,7 @@
     "role": "Senior Staff Engineer",
     "photos": [
       "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/5aae78f5-5e53-45fe-b419-b66e8eab4a03.webp"
-    ],
-    "og": "https://s3.ir-thr-at1.arvanstorage.ir/wss/posters/a9846bd4-ed59-4070-8f32-1c8364f7b95a.webp"
+    ]
   },
   {
     "id": 308,
@@ -56,8 +53,7 @@
     "role": "Assistant Professor of Computer Science",
     "photos": [
       "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/fbb55b51-5200-4563-8558-f5bb21328ed9.webp"
-    ],
-    "og": "https://s3.ir-thr-at1.arvanstorage.ir/wss/posters/26b7ba74-6761-43d5-aa65-2ef4948212d7.webp"
+    ]
   },
   {
     "id": 309,
@@ -71,8 +67,7 @@
     "role": "Associate Professor",
     "photos": [
       "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/862822d8-f058-41d5-8dd3-792fed2516d3.webp"
-    ],
-    "og": "https://s3.ir-thr-at1.arvanstorage.ir/wss/posters/34903560-f1a0-4a5b-9ac9-8b85e5c8b0da.webp"
+    ]
   },
   {
     "id": 310,
@@ -86,8 +81,7 @@
     "role": "Professor of Implementation Security",
     "photos": [
       "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/5bc725f5-8833-4d6d-a4d2-41b0351ca764.webp"
-    ],
-    "og": "https://s3.ir-thr-at1.arvanstorage.ir/wss/posters/da6f2c5b-cc59-4068-8d41-1704dc30824d.webp"
+    ]
   },
   {
     "id": 311,
@@ -101,8 +95,7 @@
     "role": "Associate Professor",
     "photos": [
       "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/82aa3ca4-69ad-4729-bdde-56b627eeacd6.webp"
-    ],
-    "og": "https://s3.ir-thr-at1.arvanstorage.ir/wss/posters/39e5b2eb-53f7-451c-9eb5-c033de0a5e05.webp"
+    ]
   },
   {
     "id": 312,
@@ -116,8 +109,7 @@
     "role": "Professor of Artificial Intelligence",
     "photos": [
       "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/83550e41-1c54-4f8c-a479-77e5a6a2497d.webp"
-    ],
-    "og": "https://s3.ir-thr-at1.arvanstorage.ir/wss/posters/ee574e4c-068c-4034-8f83-651b138b50cd.webp"
+    ]
   },
   {
     "id": 313,
@@ -131,8 +123,7 @@
     "role": "Assistant Professor",
     "photos": [
       "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/5a5dc8ac-c3c1-4cd1-b5ac-98f2a9ab6ec2.webp"
-    ],
-    "og": "https://s3.ir-thr-at1.arvanstorage.ir/wss/posters/abb47c5f-2423-4a1f-9e81-9e2ca2047156.webp"
+    ]
   },
   {
     "id": 314,
@@ -146,8 +137,7 @@
     "role": "Professor of Computer Systems and Architecture",
     "photos": [
       "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/b90d8aa2-40d2-49cb-a531-117dc6c6e477.webp"
-    ],
-    "og": "https://s3.ir-thr-at1.arvanstorage.ir/wss/posters/59968350-1acb-49a2-83a0-e3952b7837a1.webp"
+    ]
   },
   {
     "id": 315,
@@ -161,7 +151,174 @@
     "role": "Professor",
     "photos": [
       "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/18daa067-2351-411b-be61-2c76ab538b2f.webp"
-    ],
-    "og": "https://s3.ir-thr-at1.arvanstorage.ir/wss/posters/57aae5c4-46db-488c-b7ff-68ba8ab2a550.webp"
+    ]
+  },
+  {
+    "id": 318,
+    "title": "Understanding Creativity: From Human Cognition to Large Language Models",
+    "name": "Yadollah Yaghoobzadeh",
+    "day": "Thu, December 17",
+    "time": "7:30 PM",
+    "minutes": "60",
+    "mode": "Hybrid: in person and online",
+    "affiliation": "University of Tehran",
+    "role": "Assistant Professor of Electrical and Computer Engineering",
+    "photos": [
+      "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/ff4d2120-0f05-4b9b-9bde-e5ceb0eb49eb.webp"
+    ]
+  },
+  {
+    "id": 319,
+    "title": "Computational Origami in Multidisciplinary Research",
+    "name": "Kiumars Sharifmoghaddam",
+    "day": "Fri, December 18",
+    "time": "11:30 AM",
+    "minutes": "60",
+    "mode": "Online",
+    "affiliation": "TU Wien",
+    "role": "Postdoctoral Researcher",
+    "photos": [
+      "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/a1bbdc41-5c98-493e-9086-a07419215708.webp"
+    ]
+  },
+  {
+    "id": 320,
+    "title": "Learning the World, Not Just the Agent",
+    "name": "Hossein Hojjat",
+    "day": "Thu, December 17",
+    "time": "10:15 AM",
+    "minutes": "60",
+    "mode": "Hybrid: in person and online",
+    "affiliation": "Tehran Institute for Advanced Studies",
+    "role": "Assistant Professor",
+    "photos": [
+      "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/39b19e93-4587-48e6-b760-2ed54321316a.webp"
+    ]
+  },
+  {
+    "id": 321,
+    "title": "Advanced Patterns in Agentic Systems' Architecture",
+    "name": "Iman Rahmatizadeh",
+    "day": "Thu, December 17",
+    "time": "5:45 PM",
+    "minutes": "60",
+    "mode": "Hybrid: in person and online",
+    "affiliation": "Google",
+    "role": "Senior Tech Lead",
+    "photos": [
+      "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/766a09fe-3c3c-4a10-a35f-eb99da5e4be2.webp"
+    ]
+  },
+  {
+    "id": 322,
+    "title": "P, NP, and AI",
+    "name": "Can't be announced",
+    "day": "Thu, December 17",
+    "time": "9:00 AM",
+    "minutes": "60",
+    "mode": "In person",
+    "affiliation": "Affiliation withheld",
+    "role": "",
+    "photos": [
+      "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/742fa912-9c8a-470e-9a8f-d3689cdf4f3c.webp"
+    ]
+  },
+  {
+    "id": 323,
+    "title": "Inside a Crypto Exchange: The Engineering of Security and Trust",
+    "name": "Behnam Heydari",
+    "day": "Thu, December 17",
+    "time": "12:15 PM",
+    "minutes": "30",
+    "mode": "Hybrid: in person and online",
+    "affiliation": "Nobitex",
+    "role": "Tech Lead Manager",
+    "photos": [
+      "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/2f7ed52c-de3a-4b44-a001-786cdd39ab59.webp"
+    ]
+  },
+  {
+    "id": 324,
+    "title": "Ml4Science benchmarking",
+    "name": "Gholamali Aminian",
+    "day": "Fri, December 18",
+    "time": "1:30 PM",
+    "minutes": "60",
+    "mode": "Online",
+    "affiliation": "The Alan Turing Institute",
+    "role": "Research Associate",
+    "photos": [
+      "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/4b06e94d-9922-43d7-8fa6-d9d4d7236564.webp"
+    ]
+  },
+  {
+    "id": 325,
+    "title": "Modeling Reality",
+    "name": "Can't be announced",
+    "day": "Fri, December 18",
+    "time": "2:45 PM",
+    "minutes": "60",
+    "mode": "Online",
+    "affiliation": "Affiliation withheld",
+    "role": "",
+    "photos": [
+      "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/742fa912-9c8a-470e-9a8f-d3689cdf4f3c.webp"
+    ]
+  },
+  {
+    "id": 326,
+    "title": "Beyond Brute Force: The Era of Adaptive Intelligence",
+    "name": "Kasra Hosseini",
+    "day": "Fri, December 18",
+    "time": "6:30 PM",
+    "minutes": "60",
+    "mode": "Online",
+    "affiliation": "Adaption",
+    "role": "Member of Technical Staff",
+    "photos": [
+      "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/7530bc97-6d79-466b-96ea-a8dc6b9499e9.webp"
+    ]
+  },
+  {
+    "id": 327,
+    "title": "TurboQuant: online vector quantization with near optimal distortion rate",
+    "name": "Amir Zandieh",
+    "day": "Thu, December 17",
+    "time": "11:30 AM",
+    "minutes": "45",
+    "mode": "Hybrid: in person and online",
+    "affiliation": "Google",
+    "role": "Staff Research Scientist",
+    "photos": [
+      "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/462b715f-d2e7-4b79-9ddd-05549ea43982.webp"
+    ]
+  },
+  {
+    "id": 328,
+    "title": "Game-Theoretic Perspectives on Multiagent Learning: Past, Present, and Future",
+    "name": "Marc Lanctot",
+    "day": "Fri, December 18",
+    "time": "5:15 PM",
+    "minutes": "60",
+    "mode": "Online",
+    "affiliation": "Independent Researcher",
+    "role": "",
+    "photos": [
+      "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/171d47cd-18ed-4a5b-9f71-0b0f6629e028.webp"
+    ]
+  },
+  {
+    "id": 329,
+    "title": "Real World Problem Solving Using AI (*) Using AI (**)",
+    "name": "Pooria Joulani",
+    "day": "Thu, December 17",
+    "time": "7:00 PM",
+    "minutes": "30",
+    "mode": "Hybrid: in person and online",
+    "affiliation": "TAPSI",
+    "role": "Principal Data Scientist",
+    "photos": [
+      "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/53dd84ea-db49-4914-bc1f-b12c9dbb5d4e.webp"
+    ]
   }
 ]
