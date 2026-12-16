@@ -193,13 +193,12 @@ scene("01b-starting-soon-still", f"""
 <div class="abs" style="right:72px;top:62px;display:flex;gap:14px">
   <span class="chip in" style="background:rgba(40,18,14,.62);backdrop-filter:blur(6px)">{C['date']}</span><span class="chip in" style="background:rgba(40,18,14,.62);backdrop-filter:blur(6px)">{C['venue']}</span>
 </div>
-<div class="abs" style="left:0;right:0;top:604px;display:flex;flex-direction:column;align-items:center;text-align:center">
+<div class="abs" style="left:0;right:0;top:640px;display:flex;flex-direction:column;align-items:center;text-align:center">
   <div style="display:flex;align-items:baseline;gap:22px;white-space:nowrap;text-shadow:0 6px 34px rgba(20,8,5,.6)">
     <span style="font-size:84px;font-weight:800;line-height:1;letter-spacing:-.03em">{C['title1']}</span>
     <span style="font-size:66px;font-weight:800;line-height:1;letter-spacing:-.02em">{C['title2']}</span>
   </div>
   <div style="font-size:30px;font-weight:500;color:var(--cream);opacity:.88;margin-top:12px;text-shadow:0 4px 24px rgba(20,8,5,.6)">{C['theme']}</div>
-  <span class="pill" style="font-size:40px;margin-top:26px">{C['start']}</span>
 </div>
 <div class="abs" style="left:0;right:0;top:850px">{sponsor_row(1.0)}</div>
 </div>
