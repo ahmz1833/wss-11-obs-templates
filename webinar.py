@@ -196,6 +196,23 @@ ITER.append(("J-two-cams-no-labels",
              "subtitles 1872×136 at x 24, y 798."))
 
 
+# ---- K: like H, no WSS-11 panel, 16:9 slides centred, subtitles ----
+SLK, SUB = (288, 24, 1344, 756, 16), (24, 798, 1872, 136)
+ITER.append(("K-slides-centred",
+             base([SLK], [], None, None, 958, 76, 1.22) + sub_box(*SUB, tag=False),
+             (b.ph(*SLK[:4], "Slides", 16), sub_text(*SUB, size=30, lines=3, text=SAMPLE3)),
+             "Like H without the WSS-11 panel: 16:9 slides (1344×756) centred at x 288, y 24, with the three-line "
+             "subtitle bar (1872×136 at x 24, y 798) and sponsors at the bottom."))
+
+# ---- L: like K without subtitles, bigger centred slides ----
+SLL = (160, 28, 1600, 900, 16)
+ITER.append(("L-slides-centred-no-subs",
+             base([SLL], [], None, None, 958, 76, 1.22),
+             (b.ph(*SLL[:4], "Slides", 16), ""),
+             "Like K without the subtitle bar, so the 16:9 slides grow to 1600×900, centred at x 160, y 28, with the "
+             "sponsors at the bottom."))
+
+
 def main():
     sd = b.ROOT / "scenes"
     pd = b.ROOT / "png" / "webinar"
