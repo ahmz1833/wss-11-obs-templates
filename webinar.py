@@ -123,6 +123,57 @@ ITER.append(("F-three-lines",
              "Based on B with the white mountains removed, the sponsors moved down to the bottom of the screen, "
              "and a taller full-width subtitle bar that holds three lines."))
 
+# ---- G: host + speaker cameras side by side, subtitles (online day) ----
+HOST, SPK, SUB = (24, 24, 924, 520, 16), (972, 24, 924, 520, 16), (24, 798, 1872, 136)
+
+
+def cam_tag(x, y, t):
+    return (f'<div class="abs eyebrow" style="left:{x}px;top:{y}px;font-size:14px;letter-spacing:.2em;padding:7px 16px;'
+            f'border-radius:999px;background:var(--brown);color:var(--cream);border:1.5px solid rgba(249,239,209,.3)">{t}</div>')
+
+
+ITER.append(("G-host-speaker",
+             base([HOST, SPK], [(24, 568, 1872, 206)], None, None, 958, 76, 1.22)
+             + sub_box(*SUB, tag=False)
+             + cam_tag(48, 486, "Host") + cam_tag(996, 486, "Speaker")
+             + b.logo(64, 608, 126)
+             + f'''<div class="abs" style="left:230px;top:600px;width:1000px">
+  <div style="display:flex;align-items:baseline;gap:18px;white-space:nowrap">
+    <span style="font-size:72px;font-weight:800;line-height:1;letter-spacing:-.03em">{C['title1']}</span>
+    <span style="font-size:48px;font-weight:800;line-height:1;letter-spacing:-.015em">{C['title2']}</span></div>
+  <div style="font-size:24px;font-weight:500;color:var(--tan);margin-top:14px">{C['theme']}</div>
+</div>
+<div class="abs" style="right:64px;top:600px;width:auto;text-align:right;border-left:1.5px solid rgba(249,239,209,.18);padding-left:28px">
+  <div class="eyebrow" style="font-size:16px">{C['date']}</div>
+  <div style="font-size:22px;font-weight:700;margin-top:14px">{C['site']}</div>
+  <div style="font-size:18px;font-weight:500;color:var(--tan);margin-top:6px">{C['social']} · {C['email']}</div>
+</div>''',
+             (b.ph(*HOST[:4], "Host cam", 16) + b.ph(*SPK[:4], "Speaker cam", 16),
+              sub_text(*SUB, size=30, lines=3, text=SAMPLE3)),
+             "For the online day: host and speaker cameras side by side (each 924×520), a wide WSS-11 panel under them, "
+             "and F's three-line subtitle bar and bottom sponsors. Host 924×520 at x 24, y 24; speaker 924×520 at x 972, y 24; "
+             "subtitles 1872×136 at x 24, y 798."))
+
+# ---- H: slides only + subtitles (online day) ----
+SL, SUB = (24, 24, 1344, 756, 16), (24, 798, 1872, 136)
+ITER.append(("H-slides-only",
+             base([SL], [(1392, 24, 504, 756)], None, None, 958, 76, 1.22)
+             + sub_box(*SUB, tag=False)
+             + b.logo(1432, 92, 150)
+             + f'''<div class="abs" style="left:1432px;top:262px;width:440px">
+  <div style="font-size:112px;font-weight:800;line-height:.88;letter-spacing:-.03em">{C['title1']}</div>
+  <div style="font-size:42px;font-weight:800;line-height:1.08;letter-spacing:-.015em;margin-top:14px">Winter Seminar<br>Series</div>
+  <div style="font-size:22px;font-weight:500;color:var(--tan);margin-top:22px;line-height:1.35;text-wrap:balance">{C['theme']}</div>
+  <div class="eyebrow" style="font-size:15px;margin-top:26px">{C['date']}</div>
+</div>
+<div class="abs" style="left:1432px;top:668px;width:430px;border-top:1.5px solid rgba(249,239,209,.18);padding-top:14px;font-size:18px;font-weight:600;line-height:1.6">
+  <div>{C['site']}</div><div style="color:var(--tan);font-weight:500">{C['social']}</div>
+</div>''',
+             (b.ph(*SL[:4], "Slides", 16), sub_text(*SUB, size=30, lines=3, text=SAMPLE3)),
+             "For the online day: F with the camera removed. Slides stay 1344×756 at x 24, y 24; the whole right column "
+             "becomes a tall WSS-11 panel. Same three-line subtitle bar (1872×136 at x 24, y 798) and bottom sponsors."))
+
+
 def main():
     sd = b.ROOT / "scenes"
     pd = b.ROOT / "png" / "webinar"
