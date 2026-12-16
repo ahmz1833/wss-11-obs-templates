@@ -174,6 +174,19 @@ ITER.append(("H-slides-only",
              "becomes a tall WSS-11 panel. Same three-line subtitle bar (1872×136 at x 24, y 798) and bottom sponsors."))
 
 
+# ---- I: like G, no WSS-11 panel, taller cameras ----
+HOST, SPK, SUB = (24, 24, 924, 750, 16), (972, 24, 924, 750, 16), (24, 798, 1872, 136)
+ITER.append(("I-host-speaker-tall",
+             base([HOST, SPK], [], None, None, 958, 76, 1.22)
+             + sub_box(*SUB, tag=False)
+             + cam_tag(48, 716, "Host") + cam_tag(996, 716, "Speaker"),
+             (b.ph(*HOST[:4], "Host cam", 16) + b.ph(*SPK[:4], "Speaker cam", 16),
+              sub_text(*SUB, size=30, lines=3, text=SAMPLE3)),
+             "Like G with the WSS-11 panel removed and the host and speaker cameras made taller to fill the space "
+             "(each 924×750, not 16:9: crop the camera to fill). Host at x 24, y 24; speaker at x 972, y 24; "
+             "subtitles 1872×136 at x 24, y 798."))
+
+
 def main():
     sd = b.ROOT / "scenes"
     pd = b.ROOT / "png" / "webinar"
