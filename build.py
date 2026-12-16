@@ -184,6 +184,29 @@ branded("01-starting-soon", f"""
     <div class="cd" id="cd" style="display:none"></div>
   </div>""" + COUNTDOWN_JS)
 
+# ---------- 1b: Starting Soon, still, on the photo with the big logo ----------
+scene("01b-starting-soon-still", f"""
+<div class="canvas"></div>
+<div class="abs edge-bottom" style="left:0;top:0;width:1920px;height:1023px;--edge-size:84px">
+<div class="abs" style="inset:0;background:url(../assets/hero-logo.webp) center 0/cover no-repeat"></div>
+<div class="abs" style="left:0;right:0;top:520px;bottom:0;background:linear-gradient(180deg,rgba(40,18,14,0) 0%,rgba(40,18,14,.62) 34%,rgba(40,18,14,.86) 100%)"></div>
+<div class="abs" style="right:72px;top:62px;display:flex;gap:14px">
+  <span class="chip in" style="background:rgba(40,18,14,.62);backdrop-filter:blur(6px)">{C['date']}</span><span class="chip in" style="background:rgba(40,18,14,.62);backdrop-filter:blur(6px)">{C['venue']}</span>
+</div>
+<div class="abs" style="left:0;right:0;top:604px;display:flex;flex-direction:column;align-items:center;text-align:center">
+  <div style="display:flex;align-items:baseline;gap:22px;white-space:nowrap;text-shadow:0 6px 34px rgba(20,8,5,.6)">
+    <span style="font-size:84px;font-weight:800;line-height:1;letter-spacing:-.03em">{C['title1']}</span>
+    <span style="font-size:66px;font-weight:800;line-height:1;letter-spacing:-.02em">{C['title2']}</span>
+  </div>
+  <div style="font-size:30px;font-weight:500;color:var(--cream);opacity:.88;margin-top:12px;text-shadow:0 4px 24px rgba(20,8,5,.6)">{C['theme']}</div>
+  <span class="pill" style="font-size:40px;margin-top:26px">{C['start']}</span>
+</div>
+<div class="abs" style="left:0;right:0;top:850px">{sponsor_row(1.0)}</div>
+</div>
+<div class="abs" style="left:0;right:0;bottom:0;height:57px;background:var(--color-canvas);color:var(--brown);display:flex;align-items:center;justify-content:center;gap:44px;font-size:21px;font-weight:700;letter-spacing:.06em">
+  <span>{C['site']}</span><span style="color:var(--copper)">◆</span><span>{C['social']}</span><span style="color:var(--copper)">◆</span><span>{C['email']}</span>
+</div>""", opaque=True)
+
 branded("10a-be-right-back", f"""
   <div class="eyebrow" style="font-size:24px;margin-bottom:22px">{C['title1']} {C['title2']}</div>
   <div style="font-size:156px;font-weight:800;line-height:.95;letter-spacing:-.03em;text-shadow:0 6px 40px rgba(20,8,5,.45)">Be Right Back</div>

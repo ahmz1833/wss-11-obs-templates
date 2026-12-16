@@ -76,6 +76,7 @@ def build(root):
 
     full = (0, 0, W, H, "fill")
     scene("01 Starting Soon", [(img("Overlay · Starting Soon", "01-starting-soon.png"),), (MUSIC,)])
+    scene("01b Starting Soon (still)", [(img("Overlay · Starting Soon (still)", "01b-starting-soon-still.png"),), (MUSIC,)])
     scene("02 Presenter + Slides", [
         (SLIDES, 24, 24, 1344, 756, "fit"),
         (PRES, 1392, 24, 504, 378, "fill"),
