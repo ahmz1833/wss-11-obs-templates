@@ -212,16 +212,18 @@
   {
     "id": 322,
     "title": "P, NP, and AI",
-    "name": "Can't be announced",
+    "name": "Saeedreza Seddighin",
     "day": "Thu, December 17",
     "time": "9:00 AM",
     "minutes": "60",
     "mode": "In person",
-    "affiliation": "Affiliation withheld",
+    "affiliation": "Toyota Technological Institute at Chicago",
     "role": "",
     "photos": [
-      "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/742fa912-9c8a-470e-9a8f-d3689cdf4f3c.webp"
-    ]
+      "src/seddighin-user.png"
+    ],
+    "note": "Speaker details provided by the organisers; the website lists the speaker as not announced.",
+    "homepage": "https://sites.google.com/view/saeedrezaseddighin/home"
   },
   {
     "id": 323,
