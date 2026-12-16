@@ -256,16 +256,18 @@
   {
     "id": 325,
     "title": "Modeling Reality",
-    "name": "Can't be announced",
+    "name": "Ashkan Mirzaei",
     "day": "Fri, December 18",
     "time": "2:45 PM",
     "minutes": "60",
     "mode": "Online",
-    "affiliation": "Affiliation withheld",
-    "role": "",
+    "affiliation": "NVIDIA",
+    "role": "Senior Gen AI Research Scientist",
     "photos": [
-      "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/742fa912-9c8a-470e-9a8f-d3689cdf4f3c.webp"
-    ]
+      "src/mirzaei-user.png"
+    ],
+    "homepage": "https://ashmrz.github.io/",
+    "note": "Speaker details provided by the organisers (role from ashmrz.github.io); the website lists the speaker as not announced."
   },
   {
     "id": 326,
