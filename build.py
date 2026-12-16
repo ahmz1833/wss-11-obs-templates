@@ -13,7 +13,7 @@ import base64, html, os, pathlib, shutil, subprocess, sys
 
 VARIANT = os.environ.get("WSS_VARIANT", "full")
 assert VARIANT in ("full", "empty", "none"), "WSS_VARIANT must be full, empty or none"
-FIELD_SCENES = ("02", "04", "08")
+FIELD_SCENES = ("02", "04", "08-")
 
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = dict(
@@ -271,12 +271,10 @@ scene("08-qa-presenter-room", f"""
 {frame(*INS, cls="ring")}
 {lower_third(1318, 896, 62, 22, 15, 260)}""", ph(0, 0, W, H, "Wide / audience camera") + ph(*INS[:4], "Presenter cam", 18), bar=True)
 
-# ---------- 8b: picture-in-picture (Q&A without the label) ----------
+# ---------- 8b: picture-in-picture (Q&A without the label, name bar or top shade) ----------
 scene("08b-pip-presenter-room", f"""
-<div class="shade-t"></div>
 {logo(56, 48, 112)}
-{frame(*INS, cls="ring")}
-{lower_third(1318, 896, 62, 22, 15, 260)}""", ph(0, 0, W, H, "Wide / main camera") + ph(*INS[:4], "PiP camera", 18), bar=True)
+{frame(*INS, cls="ring")}""", ph(0, 0, W, H, "Wide / main camera") + ph(*INS[:4], "PiP camera", 18), bar=True)
 
 # ---------- 9: video playback ----------
 scene("09-video-playback", "", ph(57, 0, 1806, 1016, "Media source"), opaque=True, bar=True)

@@ -95,7 +95,7 @@ def build(root):
         (img("Overlay · Q&A", "no-fields/08-qa-presenter-room.png"),)])
     scene("08b Picture-in-Picture", [
         (ROOM, *full), (PRES, 1300, 650, 580, 326, "fill"),
-        (img("Overlay · Picture-in-Picture", "no-fields/08b-pip-presenter-room.png"),)])
+        (img("Overlay · Picture-in-Picture", "08b-pip-presenter-room.png"),)])
     scene("09 Video Playback", [
         (img("Background · Video Playback", "09-video-playback.png"),), (VIDEO, 57, 0, 1806, 1016, "fit")])
     scene("10a Be Right Back", [(img("Overlay · Be Right Back", "10a-be-right-back.png"),), (MUSIC,)])

@@ -65,7 +65,7 @@ const GROUPS = [
     ["06-audience-room", "6 · Audience / Room", "Wide audience camera full screen with a small logo and the sponsor bar."],
     ["07-stage-presenter-split", "7 · Stage + Presenter (split)", "Two equal halves — stage left, presenter right — with a thin divider and the logo badge at the bottom centre."],
     ["08-qa-presenter-room", "8 · Q&A (Presenter + Room)", "Audience camera full screen, presenter inset bottom-right with name, and a “Q&A” label at the top."],
-    ["08b-pip-presenter-room", "8b · Picture-in-picture", "Same as Q&A without the “Q&A” label: main camera full screen, a second camera inset bottom-right (580×326 at x 1300, y 650) with a name bar, small logo and the sponsor bar."],
+    ["08b-pip-presenter-room", "8b · Picture-in-picture", "Q&A without the “Q&A” label, the name bar or the dark shade at the top: main camera full screen, a second camera inset bottom-right (580×326 at x 1300, y 650), a small logo and the sponsor bar."],
     ["09-video-playback", "9 · Video Playback", "Black background with the video area above the sponsor bar. No other overlays."],
     ["10a-be-right-back", "10a · Be Right Back", "Matches Starting Soon, with “Be Right Back” and a “Stay tuned” pill."],
     ["10b-thank-you", "10b · Thank You", "Matches Starting Soon, with “Thank You”, the website, email and social handle."],
@@ -74,13 +74,11 @@ const GROUPS = [
     ["02-presenter-slides", "2 · Presenter + Slides — empty fields", "Empty presenter name bar and an empty talk-title line under “Now presenting”."],
     ["04-presenter-full", "4 · Presenter Full — empty fields", "Empty name lower third at the bottom-left."],
     ["08-qa-presenter-room", "8 · Q&A — empty fields", "Empty name bar on the presenter inset."],
-    ["08b-pip-presenter-room", "8b · Picture-in-picture — empty fields", "Empty name bar on the PiP inset."],
   ]},
   {id: "none", title: "No name fields", sub: "Same layouts with no name or talk title at all.", dir: "png/no-fields", items: [
     ["02-presenter-slides", "2 · Presenter + Slides — no fields", "No name bar or talk title; the sponsors are centred in the bottom panel."],
     ["04-presenter-full", "4 · Presenter Full — no fields", "Presenter camera with only the logo and sponsor bar."],
     ["08-qa-presenter-room", "8 · Q&A — no fields", "Q&A layout without the presenter name."],
-    ["08b-pip-presenter-room", "8b · Picture-in-picture — no fields", "PiP layout without the name bar."],
   ]},
   {id: "iterations", title: "Presenter + Slides — alternative layouts", sub: "Other takes on the no-fields Presenter + Slides scene.", dir: "png/no-fields/02-iterations", items: [
     ["02-A-tall-presenter", "A · Tall presenter", "Presenter camera is a tall column (456×756) next to the slides; a full-width footer holds the title and sponsors."],
