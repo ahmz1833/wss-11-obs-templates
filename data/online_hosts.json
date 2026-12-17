@@ -1,0 +1,85 @@
+{
+  "source": "Guests Schedule spreadsheet (Track 1 - system, Track 2 - ai), read 2026-12-18",
+  "speakers": {
+    "Kensuke Harada": {
+      "host": "Mahdi Alinejad",
+      "language": "English",
+      "track": "Track 1 · Room 3"
+    },
+    "Marjan Sirjani": {
+      "host": "Yahya Poursoltani",
+      "language": "Persian",
+      "track": "Track 1 · Room 4"
+    },
+    "Kiumars Sharifmoghaddam": {
+      "host": "Alireza Kaviani",
+      "language": "Persian",
+      "track": "Track 1 · Room 3"
+    },
+    "Gholamali Aminian": {
+      "host": "Mazdak Teimurian",
+      "language": "Persian",
+      "track": "Track 1 · Room 4"
+    },
+    "Ashkan Mirzaei": {
+      "host": "Amirhossein Souri",
+      "language": "Persian",
+      "track": "Track 1 · Room 3"
+    },
+    "Gianni Antichi": {
+      "host": "Farzam Koohi",
+      "language": "English",
+      "track": "Track 1 · Room 4"
+    },
+    "Boris Grot": {
+      "host": "Pardis Moradi",
+      "language": "English",
+      "track": "Track 1 · Room 3"
+    },
+    "Mohammad Shahrad": {
+      "host": "Pardis Moradi",
+      "language": "English",
+      "track": "Track 1 · Room 4"
+    },
+    "Tom Froese": {
+      "host": "Mobin Bagherian",
+      "language": "English",
+      "track": "Track 2 · Room 1"
+    },
+    "Erik Cambria": {
+      "host": "",
+      "language": "English",
+      "track": "Track 2 · Room 2"
+    },
+    "Behrooz Nobakht": {
+      "host": "Yahya Poursoltani",
+      "language": "English",
+      "track": "Track 2 · Room 1"
+    },
+    "Amir Moradi": {
+      "host": "Saeed Forati",
+      "language": "Persian",
+      "track": "Track 2 · Room 2"
+    },
+    "Mostafa Milani": {
+      "host": "Arash Nazari Manesh",
+      "language": "Persian",
+      "track": "Track 2 · Room 1"
+    },
+    "Karl Friston": {
+      "host": "Mobin Bagherian",
+      "language": "English",
+      "track": "Track 2 · Room 2"
+    },
+    "Marc Lanctot": {
+      "host": "Mazdak Teimurian",
+      "language": "English",
+      "track": "Track 2 · Room 1"
+    },
+    "Kasra Hosseini": {
+      "host": "Mazdak Teimurian",
+      "language": "Persian",
+      "track": "Track 2 · Room 2"
+    }
+  }
+}
