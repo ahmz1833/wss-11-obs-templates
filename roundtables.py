@@ -27,7 +27,7 @@ def card(r, i, p, w):
 </div>"""
 
 
-def body(r, skip=(), no_time=False, order=()):
+def body(r, skip=(), no_time=False, order=(), resume=""):
     chip = lambda t: f'<span class="chip in">{t}</span>'
     w = 306
     ps = [(i, p) for i, p in enumerate(r["panelists"], 1) if p["name"] not in skip]
@@ -44,14 +44,16 @@ def body(r, skip=(), no_time=False, order=()):
   {chip(C['date'])}{chip(intros.mode_label(r['mode']))}
 </div>
 <div class="abs" style="left:300px;right:300px;top:136px;text-align:center">
-  <div class="eyebrow" style="font-size:22px;letter-spacing:.22em;color:var(--tan)">Up next · {r['kind']} · Held in {r['language']}</div>
+  <div class="eyebrow" style="font-size:22px;letter-spacing:.22em;color:var(--tan)">{f"We’ll be back shortly · Next: {r['kind']} · Held in {r['language']}" if resume else f"Up next · {r['kind']} · Held in {r['language']}"}</div>
   <div style="font-size:54px;font-weight:800;line-height:1.06;letter-spacing:-.02em;margin-top:14px;text-wrap:balance;
        text-shadow:0 6px 40px rgba(20,8,5,.45)">{r['title']}</div>
 </div>
 <div class="abs" style="left:0;right:0;top:340px;display:flex;justify-content:center;gap:20px">{cards}</div>
-<div class="abs" style="left:0;right:0;top:752px;display:flex;justify-content:center;gap:14px">
+{f"""<div class="abs" style="left:0;right:0;top:734px;display:flex;justify-content:center">
+  <span class="pill" style="font-size:40px;padding:14px 56px">Resuming at {resume}</span>
+</div>""" if resume else f"""<div class="abs" style="left:0;right:0;top:752px;display:flex;justify-content:center;gap:14px">
   {chip(r['day'])}{'' if no_time else chip(r['time'] + ' (Tehran)')}{chip(r['minutes'] + ' minutes')}
-</div>
+</div>"""}
 <div class="abs" style="left:0;right:0;top:836px">{b.sponsor_row(1.0)}</div>
 </div>
 <div class="abs" style="left:0;right:0;bottom:0;height:57px;background:var(--color-canvas);color:var(--brown);display:flex;align-items:center;justify-content:center;gap:44px;font-size:21px;font-weight:700;letter-spacing:.06em">
@@ -64,12 +66,12 @@ def main():
     out = b.ROOT / "png" / "intros"
     (out / "preview").mkdir(parents=True, exist_ok=True)
     for r in (r for r in DATA if r["id"] in ids):
-        for suffix, skip, no_time, order in [("", (), False, ())] + [
-                (v["suffix"], tuple(v["without"]), v.get("no_time", False), tuple(v.get("order", [])))
-                for v in r.get("variants", [])]:
+        for suffix, skip, no_time, order, resume in [("", (), False, (), "")] + [
+                (v["suffix"], tuple(v.get("without", [])), v.get("no_time", False), tuple(v.get("order", [])),
+                 v.get("resume", "")) for v in r.get("variants", [])]:
             stem = f"roundtable-{r['id']}{suffix}"
             html = b.ROOT / "scenes" / f"{stem}.html"
-            html.write_text(b.page(body(r, skip, no_time, order), True))
+            html.write_text(b.page(body(r, skip, no_time, order, resume), True))
             b.render(html, out / f"{stem}.png")
             (out / "preview" / f"{stem}.png").write_bytes((out / f"{stem}.png").read_bytes())
             print("rendered", stem)

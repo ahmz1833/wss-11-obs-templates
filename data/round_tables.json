@@ -51,6 +51,18 @@
           "Arezou Keshavarz",
           "Mojtaba Akbarzadeh"
         ]
+      },
+      {
+        "suffix": "-no-shokoohi-yekta-resume",
+        "without": [
+          "Mohammad Shokoohi-Yekta"
+        ],
+        "no_time": true,
+        "order": [
+          "Arezou Keshavarz",
+          "Mojtaba Akbarzadeh"
+        ],
+        "resume": "3:30 PM"
       }
     ]
   }
