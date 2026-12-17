@@ -39,6 +39,14 @@
         "affiliation": "Mori",
         "photo": "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/8c2b9992-1fc8-4781-85a5-432e4b856016.webp"
       }
+    ],
+    "variants": [
+      {
+        "suffix": "-no-shokoohi-yekta",
+        "without": [
+          "Mohammad Shokoohi-Yekta"
+        ]
+      }
     ]
   }
 ]

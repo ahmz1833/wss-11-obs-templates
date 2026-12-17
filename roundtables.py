@@ -5,7 +5,8 @@
     python3 roundtables.py 316      # one round table
 
 Data from wss-sharif.com/round-tables/<id>; panelist photos in assets/speakers/rt<id>-<n>.webp.
-Output: png/intros/roundtable-<id>.png (+ preview/ copy for the gallery)
+Output: png/intros/roundtable-<id>.png (+ preview/ copy for the gallery), plus one file per
+"variants" entry (a panel without some panelists): roundtable-<id><suffix>.png
 """
 import json, sys
 import build as b
@@ -26,10 +27,10 @@ def card(r, i, p, w):
 </div>"""
 
 
-def body(r):
+def body(r, skip=()):
     chip = lambda t: f'<span class="chip in">{t}</span>'
     w = 306
-    cards = "".join(card(r, i, p, w) for i, p in enumerate(r["panelists"], 1))
+    cards = "".join(card(r, i, p, w) for i, p in enumerate(r["panelists"], 1) if p["name"] not in skip)
     return f"""
 <div class="canvas"></div>
 <div class="abs edge-bottom" style="left:0;top:0;width:1920px;height:1023px;--edge-size:84px">
@@ -60,12 +61,13 @@ def main():
     out = b.ROOT / "png" / "intros"
     (out / "preview").mkdir(parents=True, exist_ok=True)
     for r in (r for r in DATA if r["id"] in ids):
-        stem = f"roundtable-{r['id']}"
-        html = b.ROOT / "scenes" / f"{stem}.html"
-        html.write_text(b.page(body(r), True))
-        b.render(html, out / f"{stem}.png")
-        (out / "preview" / f"{stem}.png").write_bytes((out / f"{stem}.png").read_bytes())
-        print("rendered", stem)
+        for suffix, skip in [("", ())] + [(v["suffix"], tuple(v["without"])) for v in r.get("variants", [])]:
+            stem = f"roundtable-{r['id']}{suffix}"
+            html = b.ROOT / "scenes" / f"{stem}.html"
+            html.write_text(b.page(body(r, skip), True))
+            b.render(html, out / f"{stem}.png")
+            (out / "preview" / f"{stem}.png").write_bytes((out / f"{stem}.png").read_bytes())
+            print("rendered", stem)
 
 
 if __name__ == "__main__":
