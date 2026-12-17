@@ -63,6 +63,11 @@
           "Mojtaba Akbarzadeh"
         ],
         "resume": "3:30 PM"
+      },
+      {
+        "suffix": "-resume-no-panel",
+        "resume": "3:30 PM",
+        "no_panel": true
       }
     ]
   }
