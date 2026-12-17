@@ -27,10 +27,13 @@ def card(r, i, p, w):
 </div>"""
 
 
-def body(r, skip=(), no_time=False):
+def body(r, skip=(), no_time=False, order=()):
     chip = lambda t: f'<span class="chip in">{t}</span>'
     w = 306
-    cards = "".join(card(r, i, p, w) for i, p in enumerate(r["panelists"], 1) if p["name"] not in skip)
+    ps = [(i, p) for i, p in enumerate(r["panelists"], 1) if p["name"] not in skip]
+    if order:  # panelists named in "order" go first, in that order; photo numbers stay with each person
+        ps.sort(key=lambda x: order.index(x[1]["name"]) if x[1]["name"] in order else len(order) + x[0])
+    cards = "".join(card(r, i, p, w) for i, p in ps)
     return f"""
 <div class="canvas"></div>
 <div class="abs edge-bottom" style="left:0;top:0;width:1920px;height:1023px;--edge-size:84px">
@@ -61,11 +64,12 @@ def main():
     out = b.ROOT / "png" / "intros"
     (out / "preview").mkdir(parents=True, exist_ok=True)
     for r in (r for r in DATA if r["id"] in ids):
-        for suffix, skip, no_time in [("", (), False)] + [(v["suffix"], tuple(v["without"]), v.get("no_time", False))
-                                         for v in r.get("variants", [])]:
+        for suffix, skip, no_time, order in [("", (), False, ())] + [
+                (v["suffix"], tuple(v["without"]), v.get("no_time", False), tuple(v.get("order", [])))
+                for v in r.get("variants", [])]:
             stem = f"roundtable-{r['id']}{suffix}"
             html = b.ROOT / "scenes" / f"{stem}.html"
-            html.write_text(b.page(body(r, skip, no_time), True))
+            html.write_text(b.page(body(r, skip, no_time, order), True))
             b.render(html, out / f"{stem}.png")
             (out / "preview" / f"{stem}.png").write_bytes((out / f"{stem}.png").read_bytes())
             print("rendered", stem)
