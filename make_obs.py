@@ -100,6 +100,7 @@ def build(root):
     scene("09 Video Playback", [
         (img("Background · Video Playback", "09-video-playback.png"),), (VIDEO, 57, 0, 1806, 1016, "fit")])
     scene("10a Be Right Back", [(img("Overlay · Be Right Back", "10a-be-right-back.png"),), (MUSIC,)])
+    scene("10c Lunch Break", [(img("Overlay · Lunch Break", "10c-lunch-break.png"),), (MUSIC,)])
     scene("10b Thank You", [(img("Overlay · Thank You", "10b-thank-you.png"),), (MUSIC,)])
 
     first = scenes[0]["name"]

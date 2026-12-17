@@ -215,6 +215,18 @@ branded("10a-be-right-back", f"""
     <div class="cd" id="cd" style="display:none"></div>
   </div>""" + COUNTDOWN_JS)
 
+branded("10c-lunch-break", f"""
+  <div class="eyebrow" style="font-size:24px;margin-bottom:22px">{C['title1']} {C['title2']}</div>
+  <div style="font-size:156px;font-weight:800;line-height:.95;letter-spacing:-.03em;text-shadow:0 6px 40px rgba(20,8,5,.45)">Lunch Break</div>
+  <div style="font-size:42px;font-weight:500;color:var(--tan);margin-top:24px">Enjoy your meal — we'll be back at 1:30 PM</div>
+  <div style="margin-top:34px;display:flex;gap:18px;justify-content:center;align-items:center">
+    <span class="pill" style="font-size:38px">12:45 – 1:30 PM</span>
+  </div>
+  <div style="margin-top:30px;display:flex;gap:14px;justify-content:center">
+    <span class="chip in" style="font-size:22px;padding:10px 22px">Next · 1:30 PM · Poster Session Competition &amp; Lab Lounge</span>
+    <span class="chip in" style="font-size:22px;padding:10px 22px">3:30 PM · Round Table</span>
+  </div>""")
+
 branded("10b-thank-you", f"""
   <div class="eyebrow" style="font-size:24px;margin-bottom:22px">{C['title1']} {C['title2']}</div>
   <div style="font-size:164px;font-weight:800;line-height:.95;letter-spacing:-.03em;text-shadow:0 6px 40px rgba(20,8,5,.45)">Thank You</div>
