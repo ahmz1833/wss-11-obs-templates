@@ -27,17 +27,17 @@ def card(r, i, p, w):
 </div>"""
 
 
-def centre(r, resume):
+def centre(r, resume, tag=""):
     """Title and resume pill only, centred in the space above the sponsor row (no panelists)."""
     return f"""<div class="abs" style="left:240px;right:240px;top:150px;height:660px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
-  <div class="eyebrow" style="font-size:24px;letter-spacing:.24em;color:var(--tan)">We’ll be back shortly · Next: {r['kind']} · Held in {r['language']}</div>
+  <div class="eyebrow" style="font-size:24px;letter-spacing:.24em;color:var(--tan)">We’ll be back shortly · Next: {r['kind']} · {tag or f"Held in {r['language']}"}</div>
   <div style="font-size:74px;font-weight:800;line-height:1.06;letter-spacing:-.02em;margin-top:22px;text-wrap:balance;
        text-shadow:0 6px 40px rgba(20,8,5,.45)">{r['title']}</div>
   <div style="margin-top:64px"><span class="pill" style="font-size:54px;padding:18px 72px">Resuming at {resume}</span></div>
 </div>"""
 
 
-def body(r, skip=(), no_time=False, order=(), resume="", no_panel=False):
+def body(r, skip=(), no_time=False, order=(), resume="", no_panel=False, tag=""):
     chip = lambda t: f'<span class="chip in">{t}</span>'
     w = 306
     ps = [(i, p) for i, p in enumerate(r["panelists"], 1) if p["name"] not in skip]
@@ -53,7 +53,7 @@ def body(r, skip=(), no_time=False, order=(), resume="", no_panel=False):
 <div class="abs" style="right:72px;top:74px;display:flex;gap:14px">
   {chip(C['date'])}{chip(intros.mode_label(r['mode']))}
 </div>
-{centre(r, resume) if no_panel else f"""<div class="abs" style="left:300px;right:300px;top:136px;text-align:center">
+{centre(r, resume, tag) if no_panel else f"""<div class="abs" style="left:300px;right:300px;top:136px;text-align:center">
   <div class="eyebrow" style="font-size:22px;letter-spacing:.22em;color:var(--tan)">{f"We’ll be back shortly · Next: {r['kind']} · Held in {r['language']}" if resume else f"Up next · {r['kind']} · Held in {r['language']}"}</div>
   <div style="font-size:54px;font-weight:800;line-height:1.06;letter-spacing:-.02em;margin-top:14px;text-wrap:balance;
        text-shadow:0 6px 40px rgba(20,8,5,.45)">{r['title']}</div>
@@ -80,7 +80,7 @@ def main():
         for v in [{"suffix": ""}] + r.get("variants", []):
             suffix = v["suffix"]
             opts = dict(skip=tuple(v.get("without", [])), no_time=v.get("no_time", False),
-                        order=tuple(v.get("order", [])), resume=v.get("resume", ""), no_panel=v.get("no_panel", False))
+                        order=tuple(v.get("order", [])), resume=v.get("resume", ""), no_panel=v.get("no_panel", False), tag=v.get("tag", ""))
             stem = f"roundtable-{r['id']}{suffix}"
             html = b.ROOT / "scenes" / f"{stem}.html"
             html.write_text(b.page(body(r, **opts), True))
