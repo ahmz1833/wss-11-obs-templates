@@ -35,6 +35,7 @@ def body(t):
   linear-gradient(160deg, {T['bg2']} 0%, {T['bg1']} 75%)"></div>
 <div class="abs" style="inset:0;background:url(&quot;{grain}&quot;);opacity:.07;mix-blend-mode:overlay"></div>
 <div class="abs" style="left:0;right:0;top:0;height:10px;background:{T['accent']}"></div>
+{b.logo(64, 54, 150)}
 <div class="abs" style="left:160px;right:160px;top:10px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff">
   <img src="../assets/sponsors/{t['logo']}.svg" style="max-width:{T['logo_w']}px;max-height:{T['logo_h']}px;display:block">
   <div style="height:{86 if head else 96}px"></div>
