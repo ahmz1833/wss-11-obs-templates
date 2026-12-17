@@ -1,0 +1,44 @@
+[
+  {
+    "id": 316,
+    "kind": "Round Table",
+    "title": "Beyond Automation: How AI Agents Are Redefining Markets, Work, and Human Opportunity",
+    "day": "Thu, December 17",
+    "time": "3:30 PM",
+    "minutes": "120",
+    "mode": "Hybrid: in person and online",
+    "language": "Persian",
+    "panelists": [
+      {
+        "name": "Mohammad Shokoohi-Yekta",
+        "role": "AI Director",
+        "affiliation": "Snapp",
+        "photo": "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/5e918ac1-c45d-4341-97ba-d91c33528f1f.webp"
+      },
+      {
+        "name": "Mojtaba Akbarzadeh",
+        "role": "CTO",
+        "affiliation": "Nobitex",
+        "photo": "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/ee7b0431-da64-41a8-9ab0-f2a768ca6161.webp"
+      },
+      {
+        "name": "Arezou Keshavarz",
+        "role": "Staff Software Engineer",
+        "affiliation": "Google",
+        "photo": "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/df353f8c-ea82-48c5-8f60-c5bfaa8dd90c.webp"
+      },
+      {
+        "name": "Foad Aboutorabi",
+        "role": "AI Lead",
+        "affiliation": "TAPSI",
+        "photo": "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/2986a8ad-99eb-443f-a650-ca8211f20244.webp"
+      },
+      {
+        "name": "Mohammad Mahdi Shokri",
+        "role": "Co-founder & CEO",
+        "affiliation": "Mori",
+        "photo": "https://s3.ir-thr-at1.arvanstorage.ir/wss/speakers/8c2b9992-1fc8-4781-85a5-432e4b856016.webp"
+      }
+    ]
+  }
+]
