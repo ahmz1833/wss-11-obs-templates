@@ -14,7 +14,15 @@
       "affiliation": "Mofid Financial Group",
       "day": "Thu, December 17",
       "time": "10:15 AM",
-      "minutes": "5"
+      "minutes": "5",
+      "theme": {
+        "bg1": "#022E31",
+        "bg2": "#005A5E",
+        "accent": "#00A2A8",
+        "soft": "#7FD3D6",
+        "logo_w": 900,
+        "logo_h": 130
+      }
     },
     {
       "key": "nobitex",
@@ -29,7 +37,15 @@
       "affiliation": "Nobitex",
       "day": "Thu, December 17",
       "time": "12:15 PM",
-      "minutes": "30"
+      "minutes": "30",
+      "theme": {
+        "bg1": "#120833",
+        "bg2": "#2A0E66",
+        "accent": "#7730E8",
+        "soft": "#B79EF4",
+        "logo_w": 760,
+        "logo_h": 190
+      }
     },
     {
       "key": "sotoon",
@@ -44,7 +60,15 @@
       "affiliation": "Sotoon",
       "day": "Thu, December 17",
       "time": "5:45 PM",
-      "minutes": "5"
+      "minutes": "5",
+      "theme": {
+        "bg1": "#170830",
+        "bg2": "#3D1470",
+        "accent": "#7438C1",
+        "soft": "#A37AD6",
+        "logo_w": 560,
+        "logo_h": 215
+      }
     },
     {
       "key": "tapsi",
@@ -59,7 +83,15 @@
       "affiliation": "TAPSI",
       "day": "Thu, December 17",
       "time": "7:00 PM",
-      "minutes": "30"
+      "minutes": "30",
+      "theme": {
+        "bg1": "#0B1330",
+        "bg2": "#172549",
+        "accent": "#F05623",
+        "soft": "#F7A07F",
+        "logo_w": 380,
+        "logo_h": 265
+      }
     },
     {
       "key": "jabama",
@@ -75,7 +107,15 @@
       "day": "Thu, December 17",
       "time": "8:30 PM",
       "minutes": "",
-      "note": "During the closing ceremony (8:30–9:00 PM)"
+      "note": "During the closing ceremony (8:30–9:00 PM)",
+      "theme": {
+        "bg1": "#1E1608",
+        "bg2": "#3B2A0C",
+        "accent": "#FFA41B",
+        "soft": "#FFD08A",
+        "logo_w": 700,
+        "logo_h": 185
+      }
     }
   ]
 }

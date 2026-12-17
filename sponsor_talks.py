@@ -15,46 +15,35 @@ DATA = json.loads((b.ROOT / "data" / "sponsor_talks.json").read_text())["talks"]
 
 def title_size(t):
     n = len(t)
-    return 84 if n <= 32 else 70 if n <= 60 else 58
+    return 88 if n <= 32 else 72 if n <= 60 else 60
 
 
 def body(t):
-    chip = lambda s: f'<span class="chip in">{s}</span>'
+    T = t["theme"]
+    chip = lambda s: (f'<span style="display:inline-block;padding:10px 24px;border-radius:999px;font-size:24px;font-weight:600;'
+                      f'color:#fff;background:rgba(255,255,255,.08);border:1.5px solid {T["accent"]}">{s}</span>')
     chips = [t["day"], t["time"] + " (Tehran)"] + ([t["minutes"] + " minutes"] if t["minutes"] else []) \
         + ([t["note"]] if t.get("note") else [])
-    head = t["title"] or t["sponsor_full"]
+    head = t["title"]
+    grain = ("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'>"
+             "<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/>"
+             "<feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter>"
+             "<rect width='100%' height='100%' filter='url(%23n)'/></svg>")
     return f"""
-<div class="canvas"></div>
-<div class="abs edge-bottom" style="left:0;top:0;width:1920px;height:1023px;--edge-size:84px">
-<div class="hero dim"></div>
-<div class="shade-t"></div>
-{b.logo(72, 62, 170)}
-<div class="abs" style="right:72px;top:74px;display:flex;gap:14px">
-  {chip(C['date'])}{chip('In Person + Online')}
-</div>
-
-<div class="abs" style="left:150px;top:232px;width:460px;height:560px;border-radius:28px;
-     background:linear-gradient(160deg,rgba(40,18,14,.92),rgba(98,40,30,.82));border:3px solid rgba(249,239,209,.85);
-     box-shadow:0 24px 70px rgba(20,8,5,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px">
-  <img src="../assets/sponsors/{t['logo']}.svg" style="width:{t['logo_w']}px;max-height:300px;display:block">
-  <div class="eyebrow" style="font-size:16px;letter-spacing:.24em;color:var(--tan)">Sponsor of the 11th WSS</div>
-</div>
-
-<div class="abs" style="left:690px;top:232px;width:1080px;height:560px;display:flex;flex-direction:column;justify-content:center">
-  <div class="eyebrow" style="font-size:22px;letter-spacing:.22em;color:var(--tan)">Up next · {t['kind']}{'' if t['title'] else ''}</div>
-  <div style="font-size:{title_size(head)}px;font-weight:800;line-height:1.02;letter-spacing:-.025em;margin-top:18px;
-       text-wrap:balance;text-shadow:0 6px 40px rgba(20,8,5,.45)">{head}</div>
-  <div style="width:120px;height:5px;border-radius:3px;background:var(--copper);margin:34px 0 30px"></div>
-  <div style="font-size:58px;font-weight:800;line-height:1;letter-spacing:-.015em">{t['name']}</div>
-  <div style="font-size:30px;font-weight:500;color:var(--tan);margin-top:14px;line-height:1.3">{t['role']}</div>
-  <div style="font-size:30px;font-weight:700;color:var(--cream);margin-top:4px;line-height:1.3">{t['affiliation']}</div>
-  <div style="display:flex;gap:14px;margin-top:34px;flex-wrap:wrap">{''.join(chip(c) for c in chips)}</div>
-</div>
-
-<div class="abs" style="left:0;right:0;top:826px">{b.sponsor_row(1.08)}</div>
-</div>
-<div class="abs" style="left:0;right:0;bottom:0;height:57px;background:var(--color-canvas);color:var(--brown);display:flex;align-items:center;justify-content:center;gap:44px;font-size:21px;font-weight:700;letter-spacing:.06em">
-  <span>{C['site']}</span><span style="color:var(--copper)">◆</span><span>{C['social']}</span><span style="color:var(--copper)">◆</span><span>{C['email']}</span>
+<div class="abs" style="inset:0;background:
+  radial-gradient(ellipse 60% 55% at 50% 30%, {T['accent']}30 0%, {T['accent']}14 45%, transparent 100%),
+  linear-gradient(160deg, {T['bg2']} 0%, {T['bg1']} 75%)"></div>
+<div class="abs" style="inset:0;background:url(&quot;{grain}&quot;);opacity:.07;mix-blend-mode:overlay"></div>
+<div class="abs" style="left:0;right:0;top:0;height:10px;background:{T['accent']}"></div>
+<div class="abs" style="left:160px;right:160px;top:10px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff">
+  <img src="../assets/sponsors/{t['logo']}.svg" style="max-width:{T['logo_w']}px;max-height:{T['logo_h']}px;display:block">
+  <div style="height:{86 if head else 96}px"></div>
+  <div style="font-size:24px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:{T['soft']}">{t['kind']}</div>
+  {f'<div style="font-size:{title_size(head)}px;font-weight:800;line-height:1.04;letter-spacing:-.02em;margin-top:18px;text-wrap:balance">{head}</div>' if head else ''}
+  <div style="width:110px;height:6px;border-radius:3px;background:{T['accent']};margin:{34 if head else 26}px 0 30px"></div>
+  <div style="font-size:{60 if head else 76}px;font-weight:800;line-height:1;letter-spacing:-.015em">{t['name']}</div>
+  <div style="font-size:32px;font-weight:500;color:{T['soft']};margin-top:16px">{t['role']} · <b style="color:#fff">{t['affiliation']}</b></div>
+  <div style="display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;justify-content:center">{''.join(chip(c) for c in chips)}</div>
 </div>"""
 
 
