@@ -4,7 +4,8 @@
     python3 sponsor_talks.py            # every talk in data/sponsor_talks.json
     python3 sponsor_talks.py mofid      # one sponsor by key
 
-Data from the "11th WSS Timeline" run sheet. Output: png/sponsor-talks/sponsor-<key>.png (+ preview/)
+Data from the "11th WSS Timeline" run sheet. Output: png/sponsor-talks/sponsor-<key>.png, and a logo-only set in
+png/sponsor-logos/sponsor-logo-<key>.png (+ preview/)
 """
 import json, sys
 import build as b
@@ -18,7 +19,7 @@ def title_size(t):
     return 88 if n <= 32 else 72 if n <= 60 else 60
 
 
-def body(t):
+def body(t, logo_only=False):
     T = t["theme"]
     chip = lambda s: (f'<span style="display:inline-block;padding:10px 24px;border-radius:999px;font-size:24px;font-weight:600;'
                       f'color:#fff;background:rgba(255,255,255,.08);border:1.5px solid {T["accent"]}">{s}</span>')
@@ -31,12 +32,13 @@ def body(t):
              "<rect width='100%' height='100%' filter='url(%23n)'/></svg>")
     return f"""
 <div class="abs" style="inset:0;background:
-  radial-gradient(ellipse 60% 55% at 50% 30%, {T['accent']}30 0%, {T['accent']}14 45%, transparent 100%),
+  radial-gradient(ellipse 60% 55% at 50% {50 if logo_only else 30}%, {T['accent']}30 0%, {T['accent']}14 45%, transparent 100%),
   linear-gradient(160deg, {T['bg2']} 0%, {T['bg1']} 75%)"></div>
 <div class="abs" style="inset:0;background:url(&quot;{grain}&quot;);opacity:.07;mix-blend-mode:overlay"></div>
 <div class="abs" style="left:0;right:0;top:0;height:10px;background:{T['accent']}"></div>
 {b.logo(64, 54, 150)}
-<div class="abs" style="left:160px;right:160px;top:10px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff">
+{logo_only_block(t) if logo_only else ''}
+<div class="abs" style="display:{'none' if logo_only else 'flex'};left:160px;right:160px;top:10px;bottom:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff">
   <img src="../assets/sponsors/{t['logo']}.svg" style="max-width:{T['logo_w']}px;max-height:{T['logo_h']}px;display:block">
   <div style="height:{86 if head else 96}px"></div>
   <div style="font-size:24px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:{T['soft']}">{t['kind']}</div>
@@ -48,17 +50,25 @@ def body(t):
 </div>"""
 
 
+def logo_only_block(t):
+    T = t["theme"]
+    return (f'<div class="abs" style="inset:10px 0 0 0;display:flex;align-items:center;justify-content:center">'
+            f'<img src="../assets/sponsors/{t['logo']}.svg" style="max-width:{round(T['logo_w']*1.5)}px;'
+            f'max-height:{round(T['logo_h']*1.5)}px;display:block"></div>')
+
+
 def main():
     keys = sys.argv[1:] or [t["key"] for t in DATA]
-    out = b.ROOT / "png" / "sponsor-talks"
-    (out / "preview").mkdir(parents=True, exist_ok=True)
-    for t in (t for t in DATA if t["key"] in keys):
-        stem = f"sponsor-{t['key']}"
-        html = b.ROOT / "scenes" / f"{stem}.html"
-        html.write_text(b.page(body(t), True))
-        b.render(html, out / f"{stem}.png")
-        (out / "preview" / f"{stem}.png").write_bytes((out / f"{stem}.png").read_bytes())
-        print("rendered", stem)
+    for logo_only, d, pre in ((False, "sponsor-talks", "sponsor"), (True, "sponsor-logos", "sponsor-logo")):
+        out = b.ROOT / "png" / d
+        (out / "preview").mkdir(parents=True, exist_ok=True)
+        for t in (t for t in DATA if t["key"] in keys):
+            stem = f"{pre}-{t['key']}"
+            html = b.ROOT / "scenes" / f"{stem}.html"
+            html.write_text(b.page(body(t, logo_only), True))
+            b.render(html, out / f"{stem}.png")
+            (out / "preview" / f"{stem}.png").write_bytes((out / f"{stem}.png").read_bytes())
+            print("rendered", stem)
 
 
 if __name__ == "__main__":
