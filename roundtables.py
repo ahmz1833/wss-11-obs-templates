@@ -27,7 +27,7 @@ def card(r, i, p, w):
 </div>"""
 
 
-def body(r, skip=()):
+def body(r, skip=(), no_time=False):
     chip = lambda t: f'<span class="chip in">{t}</span>'
     w = 306
     cards = "".join(card(r, i, p, w) for i, p in enumerate(r["panelists"], 1) if p["name"] not in skip)
@@ -47,7 +47,7 @@ def body(r, skip=()):
 </div>
 <div class="abs" style="left:0;right:0;top:340px;display:flex;justify-content:center;gap:20px">{cards}</div>
 <div class="abs" style="left:0;right:0;top:752px;display:flex;justify-content:center;gap:14px">
-  {chip(r['day'])}{chip(r['time'] + ' (Tehran)')}{chip(r['minutes'] + ' minutes')}
+  {chip(r['day'])}{'' if no_time else chip(r['time'] + ' (Tehran)')}{chip(r['minutes'] + ' minutes')}
 </div>
 <div class="abs" style="left:0;right:0;top:836px">{b.sponsor_row(1.0)}</div>
 </div>
@@ -61,10 +61,11 @@ def main():
     out = b.ROOT / "png" / "intros"
     (out / "preview").mkdir(parents=True, exist_ok=True)
     for r in (r for r in DATA if r["id"] in ids):
-        for suffix, skip in [("", ())] + [(v["suffix"], tuple(v["without"])) for v in r.get("variants", [])]:
+        for suffix, skip, no_time in [("", (), False)] + [(v["suffix"], tuple(v["without"]), v.get("no_time", False))
+                                         for v in r.get("variants", [])]:
             stem = f"roundtable-{r['id']}{suffix}"
             html = b.ROOT / "scenes" / f"{stem}.html"
-            html.write_text(b.page(body(r, skip), True))
+            html.write_text(b.page(body(r, skip, no_time), True))
             b.render(html, out / f"{stem}.png")
             (out / "preview" / f"{stem}.png").write_bytes((out / f"{stem}.png").read_bytes())
             print("rendered", stem)

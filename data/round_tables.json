@@ -45,7 +45,8 @@
         "suffix": "-no-shokoohi-yekta",
         "without": [
           "Mohammad Shokoohi-Yekta"
-        ]
+        ],
+        "no_time": true
       }
     ]
   }
