@@ -11,7 +11,11 @@ import json, sys
 import build as b
 
 C = b.C
-DATA = json.loads((b.ROOT / "data" / "sponsor_talks.json").read_text())["talks"]
+_D = json.loads((b.ROOT / "data" / "sponsor_talks.json").read_text())
+DATA = _D["talks"]
+# logo-only set: every sponsor, in the order of the sponsor row
+LOGO_ORDER = ["nobitex", "sotoon", "tapsi", "jabama", "mofid", "apk", "quera"]
+LOGOS = sorted(DATA + _D["logo_only_extra"], key=lambda t: LOGO_ORDER.index(t["key"]))
 
 
 def title_size(t):
@@ -21,6 +25,8 @@ def title_size(t):
 
 def body(t, logo_only=False):
     T = t["theme"]
+    if logo_only:
+        t = {"day": "", "time": "", "minutes": "", "title": "", "kind": "", "name": "", "role": "", "affiliation": "", **t}
     chip = lambda s: (f'<span style="display:inline-block;padding:10px 24px;border-radius:999px;font-size:24px;font-weight:600;'
                       f'color:#fff;background:rgba(255,255,255,.08);border:1.5px solid {T["accent"]}">{s}</span>')
     chips = [t["day"], t["time"] + " (Tehran)"] + ([t["minutes"] + " minutes"] if t["minutes"] else []) \
@@ -58,11 +64,11 @@ def logo_only_block(t):
 
 
 def main():
-    keys = sys.argv[1:] or [t["key"] for t in DATA]
+    keys = sys.argv[1:] or LOGO_ORDER
     for logo_only, d, pre in ((False, "sponsor-talks", "sponsor"), (True, "sponsor-logos", "sponsor-logo")):
         out = b.ROOT / "png" / d
         (out / "preview").mkdir(parents=True, exist_ok=True)
-        for t in (t for t in DATA if t["key"] in keys):
+        for t in (t for t in (LOGOS if logo_only else DATA) if t["key"] in keys):
             stem = f"{pre}-{t['key']}"
             html = b.ROOT / "scenes" / f"{stem}.html"
             html.write_text(b.page(body(t, logo_only), True))

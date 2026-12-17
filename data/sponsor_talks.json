@@ -117,5 +117,33 @@
         "logo_h": 185
       }
     }
+  ],
+  "logo_only_extra": [
+    {
+      "key": "apk",
+      "sponsor": "APK",
+      "logo": "apk",
+      "theme": {
+        "bg1": "#121214",
+        "bg2": "#2A2A2E",
+        "accent": "#E11E29",
+        "soft": "#F28A8F",
+        "logo_w": 620,
+        "logo_h": 200
+      }
+    },
+    {
+      "key": "quera",
+      "sponsor": "Quera",
+      "logo": "quera",
+      "theme": {
+        "bg1": "#04192A",
+        "bg2": "#08344F",
+        "accent": "#0099CC",
+        "soft": "#7FCCE6",
+        "logo_w": 260,
+        "logo_h": 260
+      }
+    }
   ]
 }
