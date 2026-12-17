@@ -1,0 +1,81 @@
+{
+  "source": "11th WSS Timeline spreadsheet, tab کنداکتور (Thu run sheet); names transliterated from Persian",
+  "talks": [
+    {
+      "key": "mofid",
+      "sponsor": "Mofid",
+      "sponsor_full": "Mofid Financial Group",
+      "logo": "mofid",
+      "logo_w": 330,
+      "kind": "Sponsor Talk",
+      "title": "",
+      "name": "Hojatollah Nosratian",
+      "role": "Head of Asset Management",
+      "affiliation": "Mofid Financial Group",
+      "day": "Thu, December 17",
+      "time": "10:15 AM",
+      "minutes": "5"
+    },
+    {
+      "key": "nobitex",
+      "sponsor": "Nobitex",
+      "sponsor_full": "Nobitex",
+      "logo": "nobitex",
+      "logo_w": 330,
+      "kind": "Industry Talk",
+      "title": "Inside a Crypto Exchange: The Engineering of Security and Trust",
+      "name": "Behnam Heydari",
+      "role": "Tech Lead Manager",
+      "affiliation": "Nobitex",
+      "day": "Thu, December 17",
+      "time": "12:15 PM",
+      "minutes": "30"
+    },
+    {
+      "key": "sotoon",
+      "sponsor": "Sotoon",
+      "sponsor_full": "Sotoon",
+      "logo": "sotoon",
+      "logo_w": 330,
+      "kind": "Sponsor Talk",
+      "title": "",
+      "name": "Mohammad Hossein Javadi",
+      "role": "CEO",
+      "affiliation": "Sotoon",
+      "day": "Thu, December 17",
+      "time": "5:45 PM",
+      "minutes": "5"
+    },
+    {
+      "key": "tapsi",
+      "sponsor": "TAPSI",
+      "sponsor_full": "TAPSI",
+      "logo": "tapsi-stacked-white",
+      "logo_w": 260,
+      "kind": "Industry Talk",
+      "title": "Real World Problem Solving Using AI (*) Using AI (**)",
+      "name": "Pooria Joulani",
+      "role": "Principal Data Scientist",
+      "affiliation": "TAPSI",
+      "day": "Thu, December 17",
+      "time": "7:00 PM",
+      "minutes": "30"
+    },
+    {
+      "key": "jabama",
+      "sponsor": "Jabama",
+      "sponsor_full": "Jabama",
+      "logo": "jabama",
+      "logo_w": 330,
+      "kind": "Sponsor Talk",
+      "title": "",
+      "name": "Mohammad Amin Esmaeili",
+      "role": "VP of Product",
+      "affiliation": "Jabama",
+      "day": "Thu, December 17",
+      "time": "8:30 PM",
+      "minutes": "",
+      "note": "During the closing ceremony (8:30–9:00 PM)"
+    }
+  ]
+}
