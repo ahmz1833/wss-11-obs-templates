@@ -12,7 +12,8 @@ Scenes, in show order:
   6 Slides Only · 7 Be Right Back · 8 Thank You, Sponsors · 9 Goodbye
 Live inputs (pick the device/window once after import; every scene shares them):
   Slides (window) · Speaker camera (window) · Host camera (window) · Background music
-English talks also get "Subtitles (browser)" (http://127.0.0.1:8765/en, 1800x150 at 60,806) in scenes 4-6.
+English talks also get "Subtitles (browser)" (http://127.0.0.1:8765/en, 1800x150 page stretched to
+1954x169 at -17,796, centred over the overlay's subtitle box) in scenes 4-6.
 Persian talks have no subtitle box, so their camera and slide boxes are larger.
 """
 import argparse, json, pathlib
@@ -45,7 +46,7 @@ def collection(s, root):
         "url": "http://127.0.0.1:8765/en", "width": 1800, "height": 150, "fps": 30,
         "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
         "reroute_audio": False, "shutdown": False, "restart_when_active": False}))
-    sub = [] if fa else [(SUBS, 60, 806)]  # Persian talks have no subtitle box
+    sub = [] if fa else [(SUBS, -17, 796, 1954, 169, "stretch")]  # Persian talks have no subtitle box
 
     def scene(name, layers):
         items = [mo.item(src, i + 1, *geo) for i, (src, *geo) in enumerate(layers)]
