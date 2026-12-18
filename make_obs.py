@@ -96,9 +96,8 @@ def source(name, sid, settings, versioned=None, **extra):
 
 
 def item(src, iid, x=0, y=0, bw=0, bh=0, fit=None):
-    """fit: None = native size; 'stretch' = fill the box exactly; 'fill' = cover the box and crop;
-    'fit' = fit inside the box."""
-    bounds_type = {None: 0, "stretch": 1, "fit": 2, "fill": 3}[fit]
+    """fit: None = native size; 'fill' = cover the box and crop; 'fit' = fit inside the box."""
+    bounds_type = {None: 0, "fit": 2, "fill": 3}[fit]
     return {
         "name": src, "source_uuid": uid("src:" + src), "visible": True, "locked": False, "rot": 0.0,
         "align": 5, "bounds_type": bounds_type, "bounds_align": 0, "bounds_crop": fit == "fill",
