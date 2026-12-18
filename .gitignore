@@ -1,4 +1,5 @@
 __pycache__/
 *.pyc
 obs/WSS-11.json
+online-templates/*/OBS-*.json
 online-templates.zip
