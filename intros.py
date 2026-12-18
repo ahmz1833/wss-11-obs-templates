@@ -13,7 +13,7 @@ import json, re, sys
 import build as b
 
 C = b.C
-DATA = json.loads((b.ROOT / "data" / "seminars.json").read_text())
+DATA = json.loads((b.ROOT / "data" / "seminars.json").read_text(encoding="utf-8"))
 SAMPLE = [305]
 
 
@@ -88,7 +88,7 @@ def main():
     for s in (s for s in DATA if s["id"] in ids):
         stem = f"intro-{s['id']}-{slug(s['name'])}"
         html = b.ROOT / "scenes" / f"{stem}.html"
-        html.write_text(b.page(body(s), True))
+        html.write_text(b.page(body(s), True), encoding="utf-8")
         b.render(html, out / f"{stem}.png")
         (out / "preview" / f"{stem}.png").write_bytes((out / f"{stem}.png").read_bytes())  # same image for the gallery
         print("rendered", stem)

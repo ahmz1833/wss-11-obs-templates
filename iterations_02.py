@@ -226,8 +226,8 @@ def main():
             continue
         opaque = len(it) > 3
         base = f"02-presenter-slides.iter-{name}"
-        (sd / f"{base}.html").write_text(b.page(body, opaque))
-        (sd / f"{base}.preview.html").write_text(b.page(ph + body, opaque))
+        (sd / f"{base}.html").write_text(b.page(body, opaque), encoding="utf-8")
+        (sd / f"{base}.preview.html").write_text(b.page(ph + body, opaque), encoding="utf-8")
         b.render(sd / f"{base}.html", pd / f"02-{name}.png")
         b.render(sd / f"{base}.preview.html", pd / "preview" / f"02-{name}.png")
         print("rendered", name)

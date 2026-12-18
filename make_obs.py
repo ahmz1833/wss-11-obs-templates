@@ -3,15 +3,80 @@
 
     python3 make_obs.py                 # image paths point at this folder
     python3 make_obs.py --root /other/path/to/templates
+    python3 make_obs.py --platform windows --root "C:/WSS/templates"   # for another laptop
 
 Writes obs/WSS-11.json. In OBS: Scene Collection -> Import -> pick the file.
-Made for OBS 30+ on Linux (PipeWire screen capture, V4L2 cameras).
+Made for OBS 30+. Capture, camera and audio sources match the platform the script runs on
+(Linux Wayland or X11, Windows, macOS); --platform picks another one.
 """
-import argparse, json, pathlib, uuid
+import argparse, json, os, pathlib, re, sys, uuid
 
 HERE = pathlib.Path(__file__).resolve().parent
 W, H = 1920, 1080
 NS = uuid.UUID("6f1b3c1e-0b5e-4a4a-9d0e-57a5511c0b11")  # stable uuids between runs
+
+
+# OBS source ids (and their "hide the cursor" setting) per platform
+PLATFORMS = {
+    "linux": dict(screen=("pipewire-screen-capture-source", {"ShowCursor": False}),
+                  window=("pipewire-window-capture-source", {"ShowCursor": False}),
+                  camera=("v4l2_input", {"device_id": ""}), desktop="pulse_output_capture", mic="pulse_input_capture"),
+    "linux-x11": dict(screen=("xshm_input", {"show_cursor": False}),
+                      window=("xcomposite_input", {"show_cursor": False}),
+                      camera=("v4l2_input", {"device_id": ""}), desktop="pulse_output_capture", mic="pulse_input_capture"),
+    "windows": dict(screen=("monitor_capture", {"capture_cursor": False}),
+                    window=("window_capture", {"cursor": False}),
+                    camera=("dshow_input", {}), desktop="wasapi_output_capture", mic="wasapi_input_capture"),
+    # macOS has no system-wide desktop audio device: add "macOS Audio Capture" by hand if needed
+    "mac": dict(screen=("screen_capture", {"type": 0, "show_cursor": False}),
+                window=("screen_capture", {"type": 1, "show_cursor": False}),
+                camera=("macos-avcapture", {}), desktop=None, mic="coreaudio_input_capture"),
+}
+
+
+def this_platform():
+    if sys.platform == "win32":
+        return "windows"
+    if sys.platform == "darwin":
+        return "mac"
+    return "linux-x11" if os.environ.get("XDG_SESSION_TYPE") == "x11" else "linux"
+
+
+def add_args(ap, root_help):
+    ap.add_argument("--root", default=str(HERE), help=root_help)
+    ap.add_argument("--platform", choices=sorted(PLATFORMS), default=this_platform(),
+                    help="OS of the laptop that runs OBS (default: this one, %(default)s)")
+
+
+def root_path(root):
+    """The templates folder as OBS wants it: absolute, with forward slashes (also on Windows)."""
+    if re.match(r"^[A-Za-z]:[\\/]", root):  # a Windows path, maybe given on another OS
+        return root.replace("\\", "/").rstrip("/")
+    return pathlib.Path(root).expanduser().resolve().as_posix()
+
+
+def check_images(data, root):
+    """When the templates folder is on this machine, every overlay must exist."""
+    if not pathlib.Path(root).is_dir():
+        print(f"note: {root} is not on this machine, so image paths are not checked")
+        return
+    missing = [x["settings"]["file"] for x in data["sources"]
+               if x["id"] == "image_source" and not pathlib.Path(x["settings"]["file"]).is_file()]
+    if missing:
+        raise SystemExit("missing images:\n  " + "\n  ".join(missing))
+
+
+def capture(name, kind, platform):
+    sid, settings = PLATFORMS[platform][kind]
+    return source(name, sid, dict(settings))
+
+
+def global_audio(platform):
+    P = PLATFORMS[platform]
+    audio = {"AuxAudioDevice1": source("Mic/Aux", P["mic"], {"device_id": "default"})}
+    if P["desktop"]:
+        audio["DesktopAudioDevice1"] = source("Desktop Audio", P["desktop"], {"device_id": "default"})
+    return audio
 
 
 def uid(name):
@@ -45,8 +110,8 @@ def item(src, iid, x=0, y=0, bw=0, bh=0, fit=None):
     }
 
 
-def build(root):
-    png = lambda p: str((root / "png" / p).resolve())
+def build(root, platform):
+    png = lambda p: f"{root}/png/{p}"
     sources, scenes = {}, []
 
     def add(s):
@@ -57,10 +122,10 @@ def build(root):
         return add(source(label, "image_source", {"file": png(path), "unload": False}))
 
     # live inputs, shared by every scene that uses them
-    SLIDES = add(source("Slides (screen capture)", "pipewire-screen-capture-source", {"ShowCursor": False}))
-    PRES = add(source("Presenter camera", "v4l2_input", {"device_id": ""}))
-    STAGE = add(source("Stage camera", "v4l2_input", {"device_id": ""}))
-    ROOM = add(source("Room camera", "v4l2_input", {"device_id": ""}))
+    SLIDES = add(capture("Slides (screen capture)", "screen", platform))
+    PRES = add(capture("Presenter camera", "camera", platform))
+    STAGE = add(capture("Stage camera", "camera", platform))
+    ROOM = add(capture("Room camera", "camera", platform))
     MUSIC = add(source("Background music", "ffmpeg_source",
                        {"is_local_file": True, "local_file": "", "looping": True,
                         "restart_on_activate": False, "close_when_inactive": False},
@@ -105,11 +170,8 @@ def build(root):
     scene("10b Thank You", [(img("Overlay · Thank You", "10b-thank-you.png"),), (MUSIC,)])
 
     first = scenes[0]["name"]
-    audio = lambda name, sid: source(name, sid, {"device_id": "default"})
     return {
-        "name": "WSS-11",
-        "DesktopAudioDevice1": audio("Desktop Audio", "pulse_output_capture"),
-        "AuxAudioDevice1": audio("Mic/Aux", "pulse_input_capture"),
+        "name": "WSS-11", **global_audio(platform),
         "current_scene": first, "current_program_scene": first,
         "scene_order": [{"name": s["name"]} for s in scenes],
         "sources": list(sources.values()) + scenes,
@@ -122,19 +184,16 @@ def build(root):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=str(HERE), help="folder that holds png/ (default: this folder)")
+    add_args(ap, "folder that holds png/ on the OBS laptop (default: this folder)")
     ap.add_argument("--out", default=str(HERE / "obs" / "WSS-11.json"))
     a = ap.parse_args()
-    root = pathlib.Path(a.root).expanduser().resolve()
-    data = build(root)
-    missing = [s["settings"]["file"] for s in data["sources"]
-               if s["id"] == "image_source" and not pathlib.Path(s["settings"]["file"]).exists()]
-    if missing:
-        raise SystemExit("missing images:\n  " + "\n  ".join(missing))
+    root = root_path(a.root)
+    data = build(root, a.platform)
+    check_images(data, root)
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(data, indent=4, ensure_ascii=False))
-    print(f"wrote {out} ({len(data['scene_order'])} scenes)")
+    out.write_text(json.dumps(data, indent=4, ensure_ascii=False), encoding="utf-8")
+    print(f"wrote {out} ({len(data['scene_order'])} scenes, {a.platform})")
 
 
 if __name__ == "__main__":

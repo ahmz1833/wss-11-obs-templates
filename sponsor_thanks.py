@@ -39,7 +39,7 @@ def main():
     out = b.ROOT / "png" / "sponsor-thanks"
     (out / "preview").mkdir(parents=True, exist_ok=True)
     html = b.ROOT / "scenes" / "thank-sponsors.html"
-    html.write_text(b.page(body(), True))
+    html.write_text(b.page(body(), True), encoding="utf-8")
     b.render(html, out / "thank-sponsors.png")
     (out / "preview" / "thank-sponsors.png").write_bytes((out / "thank-sponsors.png").read_bytes())
     print("rendered thank-sponsors")
