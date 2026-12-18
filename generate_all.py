@@ -32,6 +32,7 @@ def steps(obs_args, obs_only):
         ("webinar layouts", ["webinar.py"], {}),
         ("webinar layout F per online speaker", ["webinar_speakers.py", *online_ids()], {}),
         ("online-templates/ per presenter", ["online_templates.py"], {}),
+        ("online round table", ["online_roundtable.py"], {}),
     ]
     obs = [
         ("OBS collection obs/WSS-11.json", ["make_obs.py", *obs_args], {}),

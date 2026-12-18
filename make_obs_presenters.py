@@ -20,6 +20,11 @@ Live inputs (pick the window once after import; every scene shares them):
 English talks also get "Subtitles (browser)" (http://127.0.0.1:8765/en, 1800x150 at its native size,
 at 60,797 inside the overlay's subtitle box) in scenes 4-6.
 Persian talks have no subtitle box, so their camera and slide boxes are larger.
+
+Also writes the online round table (online_roundtable.py): online-templates/2000-round-table/OBS-2000-round-table.json
+  1 Starting Soon · 2 WSS-11 + Sponsors · 3 Round Table · 4 Round Table (no name tags)
+  5 Be Right Back · 6 Thank You, Sponsors · 7 Goodbye
+  Inputs: Host camera (window) · Panelist 1-4 (window) · Background music
 """
 import argparse, json, pathlib
 import make_obs as mo
@@ -93,13 +98,64 @@ def collection(s, root, platform):
     }
 
 
+def roundtable_collection(root, platform):
+    """Online round table: host + 4 panelists, each a meet-video-extractor window."""
+    import online_roundtable as rt
+    R = rt.R
+    sources, scenes = {}, []
+
+    def add(x):
+        sources.setdefault(x["name"], x)
+        return x["name"]
+
+    def img(label, rel):
+        return add(mo.source(label, "image_source", {"file": f"{root}/{rel}", "unload": False}))
+
+    def scene(name, layers):
+        items = [mo.item(src, i + 1, *geo) for i, (src, *geo) in enumerate(layers)]
+        scenes.append(mo.source(name, "scene", {"id_counter": len(items), "custom_size": False, "items": items},
+                                canvas_uuid=""))
+
+    HOST = add(mo.capture("Host camera (window)", "window", platform))
+    PAN = [add(mo.capture(f"Panelist {i + 1} · {n} (window)", "window", platform))
+           for i, n in enumerate(R["panelists"])]
+    MUSIC = add(mo.source("Background music", "ffmpeg_source",
+                          {"is_local_file": True, "local_file": "", "looping": True,
+                           "restart_on_activate": False, "close_when_inactive": False}, volume=0.1))
+    cams = [(src, *geo[:4], "fill") for src, geo in zip(PAN + [HOST], rt.PANELISTS + [rt.HOST])]
+    t = f"online-templates/{R['folder']}"
+
+    scene("1 Starting Soon", [(img("Overlay · Starting Soon", "png/01-starting-soon.png"),), (MUSIC,)])
+    scene("2 WSS-11 + Sponsors", [(img("Overlay · WSS-11 + Sponsors", "png/01b-starting-soon-still.png"),), (MUSIC,)])
+    scene("3 Round Table", cams + [(img("Overlay · Round Table", f"{t}/roundtable.png"),)])
+    scene("4 Round Table (no name tags)", cams + [(img("Overlay · Round Table, no names", f"{t}/roundtable-no-names.png"),)])
+    scene("5 Be Right Back", [(img("Overlay · Be Right Back", "png/10a-be-right-back.png"),), (MUSIC,)])
+    scene("6 Thank You, Sponsors", [(img("Overlay · Thank You, Sponsors", "png/sponsor-thanks/thank-sponsors.png"),),
+                                    (MUSIC,)])
+    scene("7 Goodbye", [(img("Overlay · Goodbye", "png/10b-thank-you.png"),), (MUSIC,)])
+
+    first = scenes[0]["name"]
+    return R["folder"], {
+        "name": f"WSS-11 · {R['time']} · Online Round Table", **mo.global_audio(platform),
+        "current_scene": first, "current_program_scene": first,
+        "scene_order": [{"name": x["name"]} for x in scenes],
+        "sources": list(sources.values()) + scenes,
+        "groups": [], "quick_transitions": [], "transitions": [], "saved_projectors": [], "canvases": [],
+        "current_transition": "Fade", "transition_duration": 300, "preview_locked": False,
+        "scaling_enabled": False, "scaling_level": 0, "scaling_off_x": 0.0, "scaling_off_y": 0.0,
+        "resolution": {"x": mo.W, "y": mo.H}, "modules": {}, "version": 2,
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     mo.add_args(ap, "folder that holds png/ and online-templates/ on the OBS laptop (default: this folder)")
     a = ap.parse_args()
     root = mo.root_path(a.root)
-    for s in sorted(ot.DATA, key=lambda s: (ot.hhmm(s["time"]), s["id"])):
-        folder, data = collection(s, root, a.platform)
+    talks = [lambda s=s: collection(s, root, a.platform)
+             for s in sorted(ot.DATA, key=lambda s: (ot.hhmm(s["time"]), s["id"]))]
+    for make in talks + [lambda: roundtable_collection(root, a.platform)]:
+        folder, data = make()
         mo.check_images(data, root)
         out = HERE / "online-templates" / folder / f"OBS-{folder}.json"
         out.write_text(json.dumps(data, indent=4, ensure_ascii=False), encoding="utf-8")
