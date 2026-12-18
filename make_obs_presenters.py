@@ -12,6 +12,7 @@ Scenes, in show order:
   6 Slides Only · 7 Be Right Back · 8 Thank You, Sponsors · 9 Goodbye
 Live inputs (pick the device/window once after import; every scene shares them):
   Slides (window) · Speaker camera (window) · Host camera (window) · Background music
+English talks also get "Subtitles (browser)" (http://127.0.0.1:8765/en, 1800x150 at 60,806) in scenes 4-6.
 Persian talks have no subtitle box, so their camera and slide boxes are larger.
 """
 import argparse, json, pathlib
@@ -40,6 +41,12 @@ def collection(s, root):
                           {"is_local_file": True, "local_file": "", "looping": True,
                            "restart_on_activate": False, "close_when_inactive": False}, volume=0.1))
 
+    SUBS = add(mo.source("Subtitles (browser)", "browser_source", {
+        "url": "http://127.0.0.1:8765/en", "width": 1800, "height": 150, "fps": 30,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "reroute_audio": False, "shutdown": False, "restart_when_active": False}))
+    sub = [] if fa else [(SUBS, 60, 806)]  # Persian talks have no subtitle box
+
     def scene(name, layers):
         items = [mo.item(src, i + 1, *geo) for i, (src, *geo) in enumerate(layers)]
         scenes.append(mo.source(name, "scene", {"id_counter": len(items), "custom_size": False, "items": items},
@@ -57,11 +64,11 @@ def collection(s, root):
     scene("3 Intro", [(img("Overlay · Intro", f"{t}/1-intro.png"),), (MUSIC,)])
     scene("4 Host + Speaker", [
         (HOST, 24, 24, 924, cam_h, "fill"), (SPEAKER, 972, 24, 924, cam_h, "fill"),
-        (img("Overlay · Host + Speaker", f"{t}/2-host-speaker.png"),)])
+        (img("Overlay · Host + Speaker", f"{t}/2-host-speaker.png"),)] + sub)
     scene("5 Camera + Slides", [
         (SLIDES, *SL3, "fit"), (SPEAKER, *CAM3, "fill"),
-        (img("Overlay · Camera + Slides", f"{t}/3-camera-slides.png"),)])
-    scene("6 Slides Only", [(SLIDES, *SL4, "fit"), (img("Overlay · Slides Only", f"{t}/4-slides.png"),)])
+        (img("Overlay · Camera + Slides", f"{t}/3-camera-slides.png"),)] + sub)
+    scene("6 Slides Only", [(SLIDES, *SL4, "fit"), (img("Overlay · Slides Only", f"{t}/4-slides.png"),)] + sub)
     scene("7 Be Right Back", [(img("Overlay · Be Right Back", "png/10a-be-right-back.png"),), (MUSIC,)])
     scene("8 Thank You, Sponsors", [(img("Overlay · Thank You, Sponsors", "png/sponsor-thanks/thank-sponsors.png"),),
                                     (MUSIC,)])
