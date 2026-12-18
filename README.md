@@ -8,19 +8,26 @@ Canvas: **1920×1080**. The brand assets come from wss-sharif.com: the Raleway f
 - `scenes/*.html`: the source pages. Scenes 01 and 10a can also be added as a **Browser Source** to get a live countdown (see below).
 - `build.py`: change the names, start time and talk title in `CFG` at the top, then run `python3 build.py`. To re-render only some scenes, pass their numbers, for example `python3 build.py 02 04`.
 
+## Requirements
+The generators run on Linux, macOS and Windows with **Python 3.9 or newer** and no extra packages. To render PNGs they need **Chrome, Chromium or Edge**. They look for it on the PATH and in the usual install folders. If yours is somewhere else, set `CHROME` to its executable, for example `CHROME="/path/to/chrome" python3 build.py`. On Windows, run `py` or `python` instead of `python3`.
+
+## Regenerate everything
+`python3 generate_all.py` runs every generator in order: it renders all the PNGs, then builds the OBS scene collections. Use `--obs-only` to rebuild only the OBS collections, which is fast and needs no browser. It also passes `--root` and `--platform` to the OBS step.
+
 ## Import into OBS (all scenes at once)
 `make_obs.py` builds an OBS scene collection with all 11 scenes already laid out. Presenter + Slides uses layout F, and Presenter Full and Q&A use the no-fields overlays.
 
 1. Run `python3 make_obs.py`. It writes `obs/WSS-11.json`, with image paths pointing at this folder. If you move the folder, run it again. To point it at another folder, use `python3 make_obs.py --root /path/to/templates`.
+   The capture, camera and audio sources match the system it runs on: Linux (Wayland or X11), Windows or macOS. To build the collection for another laptop, add `--platform linux|linux-x11|windows|mac` and that laptop's `--root`, for example `--platform windows --root "C:/WSS/templates"`.
 2. In OBS, go to **Scene Collection → Import**, choose `obs/WSS-11.json`, then switch to the **WSS-11** collection.
 3. Set up the shared inputs once. Each is a single source used in every scene that needs it:
-   - **Slides (screen capture)**: double-click it and pick the screen or window with the slides (PipeWire).
-   - **Presenter camera**, **Stage camera**, **Room camera**: pick each device (V4L2).
+   - **Slides (screen capture)**: double-click it and pick the screen or window with the slides.
+   - **Presenter camera**, **Stage camera**, **Room camera**: pick each device.
    - **Background music**: choose an audio file. It plays in Starting Soon, Be Right Back and Thank You at about −20 dB, looping.
    - **Video**: choose the video file. It's already set to restart when the scene opens and to **Monitor and Output**.
 4. Set the canvas to 1920×1080 in Settings → Video.
 
-Every camera is set to fill its box and crop the overflow, and slides and video fit inside their box, so nothing needs resizing. The generated JSON contains absolute paths on your machine, so it's ignored by git: every clone builds its own.
+Every camera is set to fill its box and crop the overflow, and slides and video fit inside their box, so nothing needs resizing. The generated JSON contains absolute paths on your machine, so it's ignored by git: every clone builds its own. The same applies to the per-presenter collections from `make_obs_presenters.py` (`online-templates/*/OBS-*.json`), which take the same `--root` and `--platform` options.
 
 ## Sponsors
 Every scene shows the hosts (Sharif University and SSC) and the sponsors (Nobitex, Sotoon, Tapsi, Jabama, Mofid, APK, Quera).

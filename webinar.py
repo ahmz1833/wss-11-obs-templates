@@ -222,8 +222,8 @@ def main():
         if only and not any(name.startswith(o) for o in only):
             continue
         stem = f"webinar-02-{name}"
-        (sd / f"{stem}.html").write_text(b.page(body, False))
-        (sd / f"{stem}.preview.html").write_text(b.page(phs[0] + body + phs[1], False))
+        (sd / f"{stem}.html").write_text(b.page(body, False), encoding="utf-8")
+        (sd / f"{stem}.preview.html").write_text(b.page(phs[0] + body + phs[1], False), encoding="utf-8")
         b.render(sd / f"{stem}.html", pd / f"{stem}.png")
         b.render(sd / f"{stem}.preview.html", pd / "preview" / f"{stem}.png")
         print("rendered", name)

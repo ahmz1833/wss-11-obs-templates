@@ -19,8 +19,8 @@ import webinar as w
 import webinar_speakers as ws
 import intros
 
-DATA = [s for s in json.loads((b.ROOT / "data" / "seminars.json").read_text()) if s["mode"] == "Online"]
-HOSTS = json.loads((b.ROOT / "data" / "online_hosts.json").read_text())["speakers"]
+DATA = [s for s in json.loads((b.ROOT / "data" / "seminars.json").read_text(encoding="utf-8")) if s["mode"] == "Online"]
+HOSTS = json.loads((b.ROOT / "data" / "online_hosts.json").read_text(encoding="utf-8"))["speakers"]
 OUT = b.ROOT / "online-templates"
 SUB = (24, 798, 1872, 136)
 SPONSORS = dict(canvas_top=None, edge=None, sponsor_top=958, sponsor_h=76, k=1.22)
@@ -105,15 +105,15 @@ def main():
         prev.mkdir(parents=True, exist_ok=True)
         # 1: intro slide, rendered fresh from the same code as png/intros
         stem = f"online-{s['id']}-1-intro"
-        (sd / f"{stem}.html").write_text(b.page(intros.body(s), True))
+        (sd / f"{stem}.html").write_text(b.page(intros.body(s), True), encoding="utf-8")
         b.render(sd / f"{stem}.html", out / "1-intro.png")
         shutil.copy(out / "1-intro.png", prev / "1-intro.png")
         for n, fn in ((2, host_speaker), (3, camera_slides), (4, slides)):
             name = {2: "2-host-speaker", 3: "3-camera-slides", 4: "4-slides"}[n]
             body, phs = fn(s, fa)
             stem = f"online-{s['id']}-{name}"
-            (sd / f"{stem}.html").write_text(b.page(body, False))
-            (sd / f"{stem}.preview.html").write_text(b.page(phs + body + sample_subs(fa), False))
+            (sd / f"{stem}.html").write_text(b.page(body, False), encoding="utf-8")
+            (sd / f"{stem}.preview.html").write_text(b.page(phs + body + sample_subs(fa), False), encoding="utf-8")
             b.render(sd / f"{stem}.html", out / f"{name}.png")
             b.render(sd / f"{stem}.preview.html", prev / f"{name}.png")
         print("rendered", folder, "(Persian, no subtitles)" if fa else "(English, subtitles)")

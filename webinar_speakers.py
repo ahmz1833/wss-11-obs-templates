@@ -13,7 +13,7 @@ import json, re, sys
 import build as b
 import webinar as w
 
-DATA = json.loads((b.ROOT / "data" / "seminars.json").read_text())
+DATA = json.loads((b.ROOT / "data" / "seminars.json").read_text(encoding="utf-8"))
 SAMPLE = [305]
 SL, CAM, SUB = (24, 24, 1344, 756, 16), (1392, 24, 504, 378, 16), (24, 798, 1872, 136)
 PX, PY, PW, PH = 1392, 426, 504, 354  # the panel under the camera
@@ -57,9 +57,9 @@ def main():
     for s in (s for s in DATA if s["id"] in ids):
         stem = f"webinar-02-F-{s['id']}-{slug(s['name'])}"
         sd = b.ROOT / "scenes"
-        (sd / f"{stem}.html").write_text(b.page(body(s), False))
+        (sd / f"{stem}.html").write_text(b.page(body(s), False), encoding="utf-8")
         (sd / f"{stem}.preview.html").write_text(
-            b.page(w.ph(SL, CAM) + body(s) + w.sub_text(*SUB, size=30, lines=3, text=w.SAMPLE3), False))
+            b.page(w.ph(SL, CAM) + body(s) + w.sub_text(*SUB, size=30, lines=3, text=w.SAMPLE3), False), encoding="utf-8")
         b.render(sd / f"{stem}.html", out / f"{stem}.png")
         b.render(sd / f"{stem}.preview.html", out / "preview" / f"{stem}.png")
         print("rendered", stem)
