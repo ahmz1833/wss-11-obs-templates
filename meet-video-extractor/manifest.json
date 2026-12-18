@@ -1,14 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Meet Video Extractor for OBS",
-  "version": "1.1.0",
-  "description": "Opens all Google Meet video sources in separate raw windows without controls for OBS Window Capture.",
+  "name": "Meet & Skyroom Video Extractor for OBS",
+  "version": "1.2.0",
+  "description": "Opens all Google Meet and Skyroom video sources in separate raw windows without controls for OBS Window Capture.",
   "permissions": [
     "activeTab",
     "scripting"
   ],
   "action": {
-    "default_title": "Open Meet Videos in Separate Windows",
+    "default_title": "Open Meet / Skyroom Videos in Separate Windows",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",

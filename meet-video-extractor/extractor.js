@@ -1,6 +1,7 @@
 (() => {
   /*
-   * One window per person and per kind (camera / screen share).
+   * One window per person and per kind (camera / screen share), for Google
+   * Meet and Skyroom.
    *
    * - Windows never close on their own; only you close them.
    * - While a person's camera or screen share is off, their window shows the
@@ -8,13 +9,31 @@
    * - When that same person turns it back on, the video returns to the same
    *   window. Google Meet reuses MediaStreamTracks between participants, so
    *   windows are keyed by the participant tile, not by track id.
+   * - Skyroom: one window per webcam (keyed by the name on the tile), one
+   *   "Screen share" window (Skyroom shows one share at a time, so the OBS
+   *   source stays put when the presenter changes) and one "Shared media"
+   *   window for a played video file. The raw streams are shown: no Skyroom
+   *   controls, titles or mirroring.
    *
    * Clicking the extension icon again opens windows for anyone new and leaves
    * existing windows as they are.
    */
+  const PLATFORM = detectPlatform();
   const STATE_KEY = "__meetObsVideoState";
   const state = (window[STATE_KEY] ||= { windows: new Map(), loop: null });
   const windows = state.windows; // key -> { win, label, video, trackId }
+
+  function detectPlatform() {
+    if (location.hostname === "meet.google.com") return { id: "meet", title: "Meet" };
+    // Skyroom also runs on customers' own domains: recognise its player markup too.
+    if (
+      /(^|\.)skyroom\.online$/i.test(location.hostname) ||
+      document.querySelector(".video-grid .media-player, .media-block .media-player")
+    ) {
+      return { id: "skyroom", title: "Skyroom" };
+    }
+    return { id: "meet", title: "Meet" }; // generic: Meet's scan falls back to plain <video>s
+  }
 
   // ---------------------------------------------------------------- identify
 
@@ -63,6 +82,10 @@
 
   /** key -> source, for every camera / screen share that is on right now. */
   function scan() {
+    return PLATFORM.id === "skyroom" ? scanSkyroom() : scanMeet();
+  }
+
+  function scanMeet() {
     const found = new Map();
     const seenTracks = new Set();
     let index = 0;
@@ -98,6 +121,97 @@
     return found;
   }
 
+  // ---------------------------------------------------------------- skyroom
+  //
+  // Skyroom (asset/app.min.js) builds every video the same way:
+  //   webcams:      .video-grid .media-box > .media-player  (name in .media-title)
+  //   screen share: .media-block > .media-player            (block icon #shape_laptop,
+  //                                                          presenter name as block title)
+  //   shared media: .media-block > .media-player            (block icon #shape_slideshow)
+  // The <video> gets the WebRTC MediaStream as srcObject. Only the presenter who
+  // plays a media file has a plain src URL; that one is captured with captureStream().
+
+  const captured = new WeakMap(); // <video> -> { src, stream }
+
+  /** Live, unmuted video tracks behind a Skyroom <video>, or null. */
+  function skyroomTracks(videoEl) {
+    let stream = videoEl.srcObject;
+    if (!(stream instanceof MediaStream)) {
+      const src = videoEl.currentSrc || videoEl.src;
+      if (!src || typeof videoEl.captureStream !== "function" || videoEl.paused) return null;
+      let cap = captured.get(videoEl);
+      if (!cap || cap.src !== src) {
+        try {
+          cap = { src, stream: videoEl.captureStream() };
+        } catch (_) {
+          return null; // cross-origin file without CORS: cannot be captured
+        }
+        captured.set(videoEl, cap);
+      }
+      stream = cap.stream;
+    }
+    const tracks = stream.getVideoTracks().filter((t) => t.readyState === "live" && !t.muted);
+    return tracks.length ? tracks : null;
+  }
+
+  function skyroomBlockKind(block) {
+    const icon = block.querySelector(".block-icon use");
+    const href = icon?.getAttribute("href") || icon?.getAttribute("xlink:href") || "";
+    if (/#shape_slideshow$/.test(href)) return "media";
+    return "screen";
+  }
+
+  function scanSkyroom() {
+    const found = new Map();
+    const seenTracks = new Set();
+    const names = new Map(); // name -> how many cameras already carry it
+    let index = 0;
+
+    for (const videoEl of document.querySelectorAll(".media-player video")) {
+      // Skyroom hides blocks when the layout changes, without stopping their
+      // streams, so a hidden video still counts as long as it has frames.
+      if (!videoEl.isConnected || videoEl.videoWidth === 0 || videoEl.videoHeight === 0) continue;
+      const tracks = skyroomTracks(videoEl);
+      if (!tracks || seenTracks.has(tracks[0].id)) continue;
+      seenTracks.add(tracks[0].id);
+
+      const player = videoEl.closest(".media-player");
+      let key, label;
+      if (videoEl.closest(".video-grid")) {
+        let name = player?.querySelector(".media-title")?.textContent?.trim() || `Camera ${++index}`;
+        const n = (names.get(name) || 0) + 1;
+        names.set(name, n);
+        if (n > 1) name = `${name} (${n})`;
+        key = `camera|${name}`;
+        label = name;
+      } else {
+        const block = videoEl.closest(".media-block");
+        const kind = block ? skyroomBlockKind(block) : "video";
+        if (kind === "media") {
+          key = "media";
+          label = "Shared media";
+        } else if (kind === "screen") {
+          key = "screen";
+          label = "Screen share";
+        } else {
+          key = `video|${++index}`;
+          label = `Video ${index}`;
+        }
+      }
+      if (found.has(key)) continue;
+
+      found.set(key, {
+        key,
+        label,
+        tracks,
+        trackId: tracks[0].id,
+        width: videoEl.videoWidth,
+        height: videoEl.videoHeight
+      });
+    }
+    return found;
+  }
+
   // ----------------------------------------------------------------- window
 
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -124,7 +238,7 @@
     const doc = win.document;
     while (doc.head.firstChild) doc.head.removeChild(doc.head.firstChild);
     while (doc.body.firstChild) doc.body.removeChild(doc.body.firstChild);
-    doc.title = `Meet - ${label}`; // OBS window capture lists windows by this title
+    doc.title = `${PLATFORM.title} - ${label}`; // OBS window capture lists windows by this title
 
     const style = doc.createElement("style");
     style.textContent = `
@@ -174,7 +288,7 @@
   }
 
   function windowName(key) {
-    return "meet_obs_" + key.replace(/[^A-Za-z0-9_]/g, "_");
+    return `${PLATFORM.id}_obs_` + key.replace(/[^A-Za-z0-9_]/g, "_");
   }
 
   function openWindow(source, idx) {
@@ -193,7 +307,7 @@
       "status=no"
     ].join(",");
 
-    // Named after the person → after a Meet reload, their old window is reused.
+    // Named after the person → after a page reload, their old window is reused.
     const win = window.open("", windowName(source.key), features);
     if (!win) return false;
     const video = buildWindow(win, source.label);
@@ -223,7 +337,7 @@
   function startLoop() {
     if (state.loop) return;
     state.loop = setInterval(tick, 500);
-    // Leaving Meet: show the logo instead of a frozen frame.
+    // Leaving the call: show the logo instead of a frozen frame.
     window.addEventListener("pagehide", () => {
       for (const entry of windows.values()) {
         try {
@@ -257,7 +371,7 @@
   if (blocked > 0) {
     alert(
       `Chrome blocked ${blocked} pop-up window(s).\n` +
-        "Please click the 'Pop-up blocked' icon in the address bar, select 'Always allow pop-ups and redirects from meet.google.com', and click the extension icon again."
+        `Please click the 'Pop-up blocked' icon in the address bar, select 'Always allow pop-ups and redirects from ${location.hostname}', and click the extension icon again.`
     );
   }
 })();
