@@ -101,7 +101,7 @@ SCENES = []  # (name, body, placeholders, opaque)
 
 # ---------- sponsors ----------
 HOSTS = [("sharif", 42), ("ssc", 40)]
-SPONSORS = [("nobitex", 36), ("sotoon", 40), ("tapsi-stacked-white", 52), ("jabama", 30), ("mofid", 24), ("apk", 28), ("quera", 36)]
+SPONSORS = [("nobitex", 36), ("sotoon", 40), ("tapsi-stacked-white", 52), ("jabama", 30), ("mofid", 50), ("apk", 28), ("quera", 36)]
 BAR_H = 64
 
 
