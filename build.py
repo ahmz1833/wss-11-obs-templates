@@ -9,7 +9,7 @@ Field-free versions of the scenes that carry a name or talk title (02, 04, 08):
   WSS_VARIANT=empty python3 build.py  -> png/empty-fields/  (cream bars kept, no text: add OBS Text on top)
   WSS_VARIANT=none  python3 build.py  -> png/no-fields/     (name bars and talk title removed)
 """
-import base64, html, os, pathlib, shutil, subprocess, sys
+import base64, functools, html, os, pathlib, shutil, subprocess, sys
 
 VARIANT = os.environ.get("WSS_VARIANT", "full")
 assert VARIANT in ("full", "empty", "none"), "WSS_VARIANT must be full, empty or none"
@@ -322,11 +322,27 @@ def page(body, opaque):
             f'<div class="stage">{body}</div></body></html>')
 
 
+@functools.lru_cache(None)
 def chromium():
-    for c in ("chromium", "google-chrome", "chromium-browser"):
+    """Chrome, Chromium or Edge: $CHROME if set, else PATH, else the usual install folders (macOS, Windows)."""
+    if os.environ.get("CHROME"):
+        return os.environ["CHROME"]
+    for c in ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable", "chrome",
+              "microsoft-edge", "msedge"):
         if shutil.which(c):
-            return c
-    sys.exit("chromium not found")
+            return shutil.which(c)
+    apps = ("Google Chrome.app/Contents/MacOS/Google Chrome", "Chromium.app/Contents/MacOS/Chromium",
+            "Microsoft Edge.app/Contents/MacOS/Microsoft Edge")
+    places = [pathlib.Path(d) / a for d in ("/Applications", pathlib.Path.home() / "Applications") for a in apps]
+    exes = ("Google/Chrome/Application/chrome.exe", "Chromium/Application/chrome.exe",
+            "Microsoft/Edge/Application/msedge.exe")
+    for var in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"):
+        if os.environ.get(var):
+            places += [pathlib.Path(os.environ[var]) / e for e in exes]
+    for p in places:
+        if p.is_file():
+            return str(p)
+    sys.exit("Chrome, Chromium or Edge not found: install one, or set CHROME to its executable")
 
 
 def render(src, out):
@@ -348,8 +364,8 @@ def main():
     for name, body, placeholders, opaque in SCENES:
         if only and not any(name.startswith(o) for o in only):
             continue
-        (sd / f"{name}{tag}.html").write_text(page(body, opaque))
-        (sd / f"{name}{tag}.preview.html").write_text(page(placeholders + body, opaque))
+        (sd / f"{name}{tag}.html").write_text(page(body, opaque), encoding="utf-8")
+        (sd / f"{name}{tag}.preview.html").write_text(page(placeholders + body, opaque), encoding="utf-8")
         render(sd / f"{name}{tag}.html", pd / f"{name}.png")
         render(sd / f"{name}{tag}.preview.html", pvd / f"{name}.png")
         print("rendered", name)

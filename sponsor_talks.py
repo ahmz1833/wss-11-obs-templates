@@ -11,7 +11,7 @@ import json, sys
 import build as b
 
 C = b.C
-_D = json.loads((b.ROOT / "data" / "sponsor_talks.json").read_text())
+_D = json.loads((b.ROOT / "data" / "sponsor_talks.json").read_text(encoding="utf-8"))
 DATA = _D["talks"]
 # logo-only set: every sponsor, in the order of the sponsor row
 LOGO_ORDER = ["nobitex", "sotoon", "tapsi", "jabama", "mofid", "apk", "quera"]
@@ -59,8 +59,8 @@ def body(t, logo_only=False):
 def logo_only_block(t):
     T = t["theme"]
     return (f'<div class="abs" style="inset:10px 0 0 0;display:flex;align-items:center;justify-content:center">'
-            f'<img src="../assets/sponsors/{t['logo']}.svg" style="max-width:{round(T['logo_w']*1.5)}px;'
-            f'max-height:{round(T['logo_h']*1.5)}px;display:block"></div>')
+            f'<img src="../assets/sponsors/{t["logo"]}.svg" style="max-width:{round(T["logo_w"]*1.5)}px;'
+            f'max-height:{round(T["logo_h"]*1.5)}px;display:block"></div>')
 
 
 def main():
@@ -71,7 +71,7 @@ def main():
         for t in (t for t in (LOGOS if logo_only else DATA) if t["key"] in keys):
             stem = f"{pre}-{t['key']}"
             html = b.ROOT / "scenes" / f"{stem}.html"
-            html.write_text(b.page(body(t, logo_only), True))
+            html.write_text(b.page(body(t, logo_only), True), encoding="utf-8")
             b.render(html, out / f"{stem}.png")
             (out / "preview" / f"{stem}.png").write_bytes((out / f"{stem}.png").read_bytes())
             print("rendered", stem)
