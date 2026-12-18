@@ -11,7 +11,7 @@ Scenes, in show order:
   1 Starting Soon · 2 WSS-11 + Sponsors · 3 Intro · 4 Host + Speaker · 5 Camera + Slides
   6 Slides Only · 7 Be Right Back · 8 Thank You, Sponsors · 9 Goodbye
 Live inputs (pick the device/window once after import; every scene shares them):
-  Slides (screen capture) · Speaker (meeting window) · Host camera · Background music
+  Slides (window) · Speaker camera (window) · Host camera (window) · Background music
 Persian talks have no subtitle box, so their camera and slide boxes are larger.
 """
 import argparse, json, pathlib
@@ -33,9 +33,9 @@ def collection(s, root):
     def img(label, rel):
         return add(mo.source(label, "image_source", {"file": str((root / rel).resolve()), "unload": False}))
 
-    SLIDES = add(mo.source("Slides (screen capture)", "pipewire-screen-capture-source", {"ShowCursor": False}))
-    SPEAKER = add(mo.source("Speaker (meeting window)", "pipewire-screen-capture-source", {"ShowCursor": False}))
-    HOST = add(mo.source("Host camera", "v4l2_input", {"device_id": ""}))
+    SLIDES = add(mo.source("Slides (window)", "pipewire-window-capture-source", {"ShowCursor": False}))
+    SPEAKER = add(mo.source("Speaker camera (window)", "pipewire-window-capture-source", {"ShowCursor": False}))
+    HOST = add(mo.source("Host camera (window)", "pipewire-window-capture-source", {"ShowCursor": False}))
     MUSIC = add(mo.source("Background music", "ffmpeg_source",
                           {"is_local_file": True, "local_file": "", "looping": True,
                            "restart_on_activate": False, "close_when_inactive": False}, volume=0.1))
