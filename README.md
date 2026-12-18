@@ -11,6 +11,9 @@ Canvas: **1920×1080**. The brand assets come from wss-sharif.com: the Raleway f
 ## Requirements
 The generators run on Linux, macOS and Windows with **Python 3.9 or newer** and no extra packages. To render PNGs they need **Chrome, Chromium or Edge**. They look for it on the PATH and in the usual install folders. If yours is somewhere else, set `CHROME` to its executable, for example `CHROME="/path/to/chrome" python3 build.py`. On Windows, run `py` or `python` instead of `python3`.
 
+## Regenerate everything
+`python3 generate_all.py` runs every generator in order: it renders all the PNGs, then builds the OBS scene collections. Use `--obs-only` to rebuild only the OBS collections, which is fast and needs no browser. It also passes `--root` and `--platform` to the OBS step.
+
 ## Import into OBS (all scenes at once)
 `make_obs.py` builds an OBS scene collection with all 11 scenes already laid out. Presenter + Slides uses layout F, and Presenter Full and Q&A use the no-fields overlays.
 
